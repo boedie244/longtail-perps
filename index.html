@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Perps &mdash; Scan, Monitor, Paper</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 0 16px 32px; color: #1a1a1a; background: #fafafa; }
+header, main, footer { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 28px; margin: 16px 0 4px; }
+h2 { font-size: 22px; margin-top: 28px; border-bottom: 2px solid #222; padding-bottom: 4px; }
+h3 { font-size: 17px; margin-top: 20px; }
+section { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px 16px; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #f0f0f0; }
+td.num, th.num { text-align: right; }
+.kotak { border: 1px solid #bbb; border-radius: 6px; padding: 10px 12px; margin-top: 8px; background: #f7f7f7; }
+.gagal { border: 1px solid #b00; background: #fdecea; color: #7a0000; border-radius: 6px; padding: 10px 12px; margin-top: 8px; }
+.ok { border: 1px solid #1a7a1a; background: #eaf7ea; color: #145214; border-radius: 6px; padding: 10px 12px; margin-top: 8px; }
+.peringatan { border: 1px solid #8a6d00; background: #fff8e1; color: #5d4a00; border-radius: 6px; padding: 10px 12px; margin-top: 8px; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+.badge-alert { background: #fdecea; color: #7a0000; border: 1px solid #b00; }
+.badge-tenang { background: #eaf7ea; color: #145214; border: 1px solid #1a7a1a; }
+.badge-waspada { background: #fff8e1; color: #5d4a00; border: 1px solid #8a6d00; }
+.badge-ekstrem { background: #fdecea; color: #7a0000; border: 1px solid #b00; }
+.kecil { font-size: 13px; color: #555; }
+footer { margin-top: 28px; padding-top: 10px; border-top: 1px solid #ccc; color: #555; }
+</style>
+</head>
+<body>
+<header>
+<h1>Long Tail Perps</h1>
+<p>Alur: scan &rarr; monitor &rarr; execute (paper). Halaman statis; semua angka dibaca dari file hasil run di folder yang sama. Tidak ada uang asli.</p>
+<div id="status-muat" class="kotak">Memuat data&hellip;</div>
+</header>
+<main>
+<section id="panel-scan">
+<h2>1. Scan &mdash; pasangan lolos</h2>
+<div id="scan-ringkasan" class="kotak">Memuat&hellip;</div>
+<h3>10 pasangan lolos teratas (skor tertinggi)</h3>
+<div id="scan-top10">Memuat&hellip;</div>
+<h3>Peringkat tertinggi (SOL dulu)</h3>
+<div id="scan-peringkat">Memuat&hellip;</div>
+<h3>Ranking per underlying (SOL pertama)</h3>
+<div id="scan-underlyings">Memuat&hellip;</div>
+</section>
+<section id="panel-monitor">
+<h2>2. Monitor &mdash; funding</h2>
+<p>Ambang alert: Waspada |funding %/hari| &ge; 0,15 &mdash; Ekstrem &ge; 0,45. Alert ditulis ke alert-log.json; status &quot;belum dicek&quot; sampai dicek manual.</p>
+<div id="monitor-status" class="kotak">Memuat&hellip;</div>
+<div id="monitor-alert-gagal"></div>
+<h3>Daftar alert</h3>
+<div id="monitor-alerts">Memuat&hellip;</div>
+</section>
+<section id="panel-paper">
+<h2>3. Paper perps &mdash; execute (uang virtual)</h2>
+<div id="paper-saldo" class="kotak">Memuat&hellip;</div>
+<h3>Posisi terbuka</h3>
+<div id="paper-posisi">Memuat&hellip;</div>
+<p class="kecil">Kolom &quot;Jarak ke likuidasi&quot; memakai harga terkini dari baris terbaru ledger-snapshots.jsonl; likuidasi memakai model sederhana (long: entry &times; (1 &minus; 1/leverage); short: entry &times; (1 + 1/leverage)).</p>
+<h3>Riwayat paper-trades</h3>
+<div id="paper-riwayat">Memuat&hellip;</div>
+</section>
+<section id="panel-basis">
+<h2>4. Basis onchain SOL</h2>
+<p><strong>TIDAK masuk ke skor.</strong> Panel ini hanya selisih harga spot SOL (DEX Solana) vs harga perps.</p>
+<div id="basis-isi" class="kotak">Memuat&hellip;</div>
+</section>
+<section id="panel-decision">
+<h2>5. Decision log &mdash; 20 keputusan terbaru</h2>
+<div id="decision-isi">Memuat&hellip;</div>
+</section>
+</main>
+<footer>Data by CoinGecko API</footer>
+<script>
+"use strict";
+
+var gagalMuat = [];
+
+function esc(teks) {
+  return String(teks === null || teks === undefined ? "" : teks)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmt(n, des) {
+  if (n === null || n === undefined || !isFinite(n)) return "-";
+  var d = (des === undefined) ? 2 : des;
+  return Number(n).toFixed(d).replace(".", ",");
+}
+
+function fmtRibuan(n, des) {
+  if (n === null || n === undefined || !isFinite(n)) return "-";
+  var d = (des === undefined) ? 2 : des;
+  var s = Number(n).toFixed(d);
+  var pisah = s.split(".");
+  var bulat = pisah[0];
+  var negatif = "";
+  if (bulat.charAt(0) === "-") { negatif = "-"; bulat = bulat.slice(1); }
+  var keluar = "";
+  while (bulat.length > 3) { keluar = "." + bulat.slice(-3) + keluar; bulat = bulat.slice(0, -3); }
+  keluar = negatif + bulat + keluar;
+  if (pisah[1]) keluar += "," + pisah[1];
+  return keluar;
+}
+
+function fmtJam(nilai) {
+  if (nilai === null || nilai === undefined || nilai === "") return "-";
+  var d = null;
+  if (typeof nilai === "number") d = new Date(nilai * 1000);
+  else d = new Date(nilai);
+  if (isNaN(d.getTime())) return String(nilai);
+  var iso = d.toISOString();
+  return iso.slice(0, 19).replace("T", " ") + " UTC";
+}
+
+function muatJson(namaFile) {
+  return fetch(namaFile).then(function (res) {
+    if (!res.ok) throw new Error(namaFile + " HTTP " + res.status);
+    return res.json();
+  });
+}
+
+function muatJsonl(namaFile) {
+  return fetch(namaFile).then(function (res) {
+    if (!res.ok) throw new Error(namaFile + " HTTP " + res.status);
+    return res.text();
+  }).then(function (teks) {
+    var baris = [];
+    var potong = teks.split(String.fromCharCode(10));
+    for (var i = 0; i < potong.length; i++) {
+      var t = potong[i].trim();
+      if (!t) continue;
+      try { baris.push(JSON.parse(t)); } catch (e) { /* lewati baris rusak */ }
+    }
+    return baris;
+  });
+}
+
+function isi(id, html) {
+  document.getElementById(id).innerHTML = html;
+}
+
+function kotakGagal(pesan) {
+  return '<div class="gagal">' + esc(pesan) + '</div>';
+}
+
+function barisScan(p, i) {
+  return "<tr><td class='num'>" + (i + 1) + "</td><td>" + esc(p.pasangan) + "</td><td>" + esc(p.venue) + "</td><td class='num'>" + fmt(p.skor_total, 2) + "</td><td class='num'>" + fmt(p.funding_persen_per_hari, 4) + "</td><td class='num'>" + fmt(p.basis_persen, 2) + "</td><td class='num'>" + fmt(p.delta_oi_24j_persen, 2) + "</td><td>" + esc(p.arah) + "</td><td>" + fmtJam(p.jam_update) + "</td></tr>";
+}
+
+function tabelScan(daftar) {
+  var h = "<table><thead><tr><th class='num'>#</th><th>Pasangan</th><th>Venue</th><th class='num'>Skor</th><th class='num'>Funding %/hari</th><th class='num'>Basis %</th><th class='num'>Delta OI 24j %</th><th>Arah</th><th>Jam update</th></tr></thead><tbody>";
+  for (var i = 0; i < daftar.length; i++) h += barisScan(daftar[i], i);
+  h += "</tbody></table>";
+  return h;
+}
+
+function renderScan(hasil) {
+  if (!hasil.ok) {
+    var pesan = "Gagal memuat scanned-pairs.json - panel scan tidak dapat ditampilkan.";
+    isi("scan-ringkasan", kotakGagal(pesan));
+    isi("scan-top10", kotakGagal(pesan));
+    isi("scan-peringkat", kotakGagal(pesan));
+    isi("scan-underlyings", kotakGagal(pesan));
+    return;
+  }
+  var sc = hasil.data;
+  var semua = Array.isArray(sc.semua_diskor) ? sc.semua_diskor : [];
+  var lolos = semua.filter(function (p) { return p && (p.keputusan === "lolos" || p.lolos === true); });
+  lolos.sort(function (a, b) { return b.skor_total - a.skor_total; });
+  var jamTerbaru = 0;
+  for (var i = 0; i < semua.length; i++) {
+    if (semua[i].jam_update && semua[i].jam_update > jamTerbaru) jamTerbaru = semua[i].jam_update;
+  }
+  var ringkas = "<strong>" + semua.length + " pasangan diskoring; " + lolos.length + " lolos.</strong> "
+    + "Underlying berhasil: " + sc.jumlah_underlying_berhasil + "; gagal: " + sc.jumlah_underlying_gagal + ". "
+    + "Sumber: CoinGecko /derivatives + /derivatives/underlyings (scanned-pairs.json). "
+    + "Jam update terbaru: " + fmtJam(jamTerbaru) + ".";
+  isi("scan-ringkasan", ringkas);
+  if (lolos.length === 0) {
+    var terbaik = null;
+    for (var j = 0; j < semua.length; j++) {
+      if (!terbaik || semua[j].skor_total > terbaik.skor_total) terbaik = semua[j];
+    }
+    var fb = "<div class='kotak'><strong>0 lolos.</strong> ";
+    if (terbaik) {
+      fb += "Skor tertinggi: " + esc(terbaik.pasangan) + " @ " + esc(terbaik.venue) + " skor " + fmt(terbaik.skor_total, 2)
+        + " (funding " + fmt(terbaik.funding_persen_per_hari, 4) + " %/hari; basis " + fmt(terbaik.basis_persen, 2)
+        + " %; Delta OI 24j " + fmt(terbaik.delta_oi_24j_persen, 2) + " %; arah " + esc(terbaik.arah) + ").";
+    } else {
+      fb += "Tidak ada pasangan yang diskoring.";
+    }
+    fb += "</div>";
+    isi("scan-top10", fb);
+  } else {
+    isi("scan-top10", tabelScan(lolos.slice(0, 10)));
+  }
+  var peringkat = Array.isArray(sc.peringkat_tertinggi) ? sc.peringkat_tertinggi : [];
+  if (peringkat.length === 0) {
+    isi("scan-peringkat", "<div class='kotak'>Tidak ada peringkat tertinggi di scanned-pairs.json.</div>");
+  } else {
+    isi("scan-peringkat", tabelScan(peringkat));
+  }
+  var under = Array.isArray(sc.underlyings) ? sc.underlyings : [];
+  if (under.length === 0) {
+    isi("scan-underlyings", "<div class='kotak'>Tidak ada data underlying di scanned-pairs.json.</div>");
+  } else {
+    var h = "<table><thead><tr><th>Underlying</th><th class='num'>Pasangan diskoring</th><th class='num'>Lolos</th><th class='num'>Skor terbaik</th><th>Pasangan terbaik</th><th>Status</th></tr></thead><tbody>";
+    for (var k = 0; k < under.length; k++) {
+      var u = under[k];
+      var terbaikU = null;
+      for (var m = 0; m < semua.length; m++) {
+        if (semua[m].coin_id === u.coin_id && (!terbaikU || semua[m].skor_total > terbaikU.skor_total)) terbaikU = semua[m];
+      }
+      h += "<tr><td><strong>" + esc(u.simbol || u.coin_id) + "</strong> (" + esc(u.coin_id) + ")</td>"
+        + "<td class='num'>" + (u.jumlah_pasangan === undefined ? "-" : u.jumlah_pasangan) + "</td>"
+        + "<td class='num'>" + (u.jumlah_lolos === undefined ? "-" : u.jumlah_lolos) + "</td>"
+        + "<td class='num'>" + fmt(u.skor_terbaik, 2) + "</td>"
+        + "<td>" + (terbaikU ? esc(terbaikU.pasangan) + " @ " + esc(terbaikU.venue) : "-") + "</td>"
+        + "<td>" + esc(u.status || "-") + "</td></tr>";
+    }
+    h += "</tbody></table>";
+    isi("scan-underlyings", h);
+  }
+}
+
+function renderMonitor(stateHasil, alertHasil) {
+  if (!stateHasil.ok) {
+    isi("monitor-status", kotakGagal("Gagal memuat monitor-state.json - status monitor tidak diketahui."));
+  } else {
+    var s = stateHasil.data;
+    var badge = s.status === "alert"
+      ? "<span class='badge badge-alert'>ALERT</span>"
+      : "<span class='badge badge-tenang'>TENANG</span>";
+    var h = badge + " <strong>Status: " + esc(s.status) + ".</strong> "
+      + "Pasangan dicek: " + s.pasangan_dicek + "; pasangan alert: " + s.pasangan_alert + "; alert baru: " + s.alert_baru + ". "
+      + "Funding maks: " + fmt(s.funding_maks, 4) + " %/hari (" + esc(s.funding_maks_pasangan) + "). "
+      + "Jam run terakhir: " + fmtJam(s.jam_run_terakhir) + ". "
+      + "Sumber: monitor-state.json.";
+    isi("monitor-status", h);
+  }
+  if (!alertHasil.ok) {
+    isi("monitor-alert-gagal", kotakGagal("Gagal memuat alert-log.json - status alert tidak diketahui."));
+    isi("monitor-alerts", kotakGagal("Gagal memuat alert-log.json - status alert tidak diketahui."));
+    return;
+  }
+  isi("monitor-alert-gagal", "");
+  var alerts = alertHasil.data;
+  if (alerts.length === 0) {
+    isi("monitor-alerts", "<div class='kotak'>Tidak ada alert.</div>");
+    return;
+  }
+  var rows = alerts.slice().reverse();
+  var t = "<table><thead><tr><th>Jam</th><th>Pasangan</th><th>Tingkat</th><th class='num'>Funding %/hari</th><th>Arah</th><th>Alasan arah</th><th class='num'>Delta OI 24j %</th><th>Status</th></tr></thead><tbody>";
+  for (var i = 0; i < rows.length; i++) {
+    var a = rows[i];
+    var badgeT = a.tingkat === "Ekstrem" ? "<span class='badge badge-ekstrem'>Ekstrem</span>" : "<span class='badge badge-waspada'>Waspada</span>";
+    var doi = a.konteks_tren && a.konteks_tren.delta_oi_24j_persen !== undefined ? fmt(a.konteks_tren.delta_oi_24j_persen, 2) : "-";
+    t += "<tr><td>" + fmtJam(a.jam) + "</td><td><strong>" + esc(a.token) + "</strong> " + esc(a.symbol) + " @ " + esc(a.venue) + "</td><td>" + badgeT + "</td><td class='num'>" + fmt(a.funding_persen_per_hari, 4) + "</td><td>" + esc(a.arah) + "</td><td>" + esc(a.alasan_arah) + "</td><td class='num'>" + doi + "</td><td>" + esc(a.status) + "</td></tr>";
+  }
+  t += "</tbody></table>";
+  t += "<p class='kecil'>Sumber: alert-log.json. Ambang: Waspada &ge; 0,15; Ekstrem &ge; 0,45 (%/hari).</p>";
+  isi("monitor-alerts", t);
+}
+
+function renderPaper(posHasil, tradesHasil, ledgerHasil) {
+  var hargaTerkini = {};
+  if (ledgerHasil.ok) {
+    var rows = ledgerHasil.data;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || r.venue === undefined || r.symbol === undefined) continue;
+      var k = r.venue + "|" + r.symbol;
+      if (!hargaTerkini[k] || String(r.jam_run) > String(hargaTerkini[k].jam_run)) hargaTerkini[k] = r;
+    }
+  }
+  if (!posHasil.ok) {
+    isi("paper-saldo", kotakGagal("Gagal memuat paper-positions.json - panel paper tidak dapat ditampilkan."));
+    isi("paper-posisi", kotakGagal("Gagal memuat paper-positions.json - panel paper tidak dapat ditampilkan."));
+  } else {
+    var st = posHasil.data;
+    isi("paper-saldo", "<strong>Saldo virtual: " + fmtRibuan(st.saldo_usdc, 2) + " USDC.</strong> Semua angka di panel ini uang virtual, bukan uang asli. Sumber: paper-positions.json.");
+    var pos = Array.isArray(st.posisi) ? st.posisi : [];
+    var t = "<table><thead><tr><th>ID</th><th>Pasangan</th><th>Arah</th><th class='num'>Leverage</th><th class='num'>Margin (USDC)</th><th class='num'>Entry</th><th class='num'>Likuidasi (model sederhana)</th><th class='num'>Harga terkini</th><th class='num'>Jarak ke likuidasi</th><th>Jam buka</th></tr></thead><tbody>";
+    if (pos.length === 0) {
+      t += "<tr><td colspan='10'>Tidak ada posisi terbuka.</td></tr>";
+    } else {
+      for (var j = 0; j < pos.length; j++) {
+        var p = pos[j];
+        var baris = hargaTerkini[p.venue + "|" + p.symbol];
+        var harga = baris ? baris.harga : null;
+        var jarak = "-";
+        if (harga !== null && harga !== undefined && p.likuidasi) {
+          if (p.arah === "long") jarak = fmt((harga - p.likuidasi) / harga * 100, 2) + " %";
+          else if (p.arah === "short") jarak = fmt((p.likuidasi - harga) / harga * 100, 2) + " %";
+        }
+        t += "<tr><td>" + esc(p.id) + "</td><td><strong>" + esc(p.token) + "</strong> " + esc(p.symbol) + " @ " + esc(p.venue) + "</td><td>" + esc(p.arah) + "</td><td class='num'>" + p.leverage + "x</td><td class='num'>" + fmt(p.margin, 2) + "</td><td class='num'>" + fmt(p.entry, 2) + "</td><td class='num'>" + fmt(p.likuidasi, 2) + "</td><td class='num'>" + (harga === null ? "-" : fmt(harga, 2)) + "</td><td class='num'>" + jarak + "</td><td>" + fmtJam(p.jam_buka) + "</td></tr>";
+      }
+    }
+    t += "</tbody></table>";
+    if (!ledgerHasil.ok) t += "<p class='kecil'>Harga terkini tidak tersedia: gagal memuat ledger-snapshots.jsonl.</p>";
+    isi("paper-posisi", t);
+  }
+  if (!tradesHasil.ok) {
+    isi("paper-riwayat", kotakGagal("Gagal memuat paper-trades.jsonl - riwayat tidak dapat ditampilkan."));
+  } else {
+    var tr = tradesHasil.data;
+    if (tr.length === 0) {
+      isi("paper-riwayat", "<div class='kotak'>Belum ada trade paper.</div>");
+    } else {
+      var rows2 = tr.slice().reverse();
+      var t2 = "<table><thead><tr><th>Jam</th><th>Aksi</th><th>ID posisi</th><th>Pasangan</th><th>Arah</th><th class='num'>Lev</th><th class='num'>Harga</th><th class='num'>PnL (USDC)</th><th class='num'>Saldo sesudah (USDC)</th></tr></thead><tbody>";
+      for (var k = 0; k < rows2.length; k++) {
+        var x = rows2[k];
+        var hargaX = (x.aksi === "close" && x.harga_tutup !== undefined) ? x.harga_tutup : x.harga;
+        t2 += "<tr><td>" + fmtJam(x.jam) + "</td><td>" + esc(x.aksi) + "</td><td>" + esc(x.id_posisi) + "</td><td><strong>" + esc(x.token) + "</strong> " + esc(x.symbol) + " @ " + esc(x.venue) + "</td><td>" + esc(x.arah) + "</td><td class='num'>" + x.leverage + "x</td><td class='num'>" + fmt(hargaX, 2) + "</td><td class='num'>" + fmt(x.pnl, 2) + "</td><td class='num'>" + fmtRibuan(x.saldo_sesudah, 2) + "</td></tr>";
+      }
+      t2 += "</tbody></table>";
+      t2 += "<p class='kecil'>Sumber: paper-trades.jsonl. Label tiap baris: uang virtual.</p>";
+      isi("paper-riwayat", t2);
+    }
+  }
+}
+
+function renderBasis(hasil) {
+  if (!hasil.ok) {
+    isi("basis-isi", kotakGagal("Gagal memuat basis-onchain.json - panel basis tidak dapat ditampilkan."));
+    return;
+  }
+  var b = hasil.data;
+  var h = "<p><strong>Harga spot SOL: " + fmt(b.spot.harga_usd, 4) + " USD.</strong> "
+    + "Pool " + esc(b.spot.pool) + " (" + esc(b.spot.dex) + "), alamat " + esc(b.spot.alamat_pool) + ", stablecoin " + esc(b.spot.stablecoin) + ". "
+    + "Reserve: " + fmtRibuan(b.spot.reserve_in_usd, 2) + " USD; volume 24j: " + fmtRibuan(b.spot.volume_24j_usd, 2) + " USD. "
+    + "Jam spot (live, saat run basis-onchain): " + fmtJam(b.jam) + ".</p>"
+    + "<p><strong>Harga perps: " + fmt(b.perps.harga, 2) + " USD</strong> (" + esc(b.perps.pasangan) + " @ " + esc(b.perps.venue) + "). "
+    + "Volume 24j perps: " + fmtRibuan(b.perps.volume_24j, 2) + " USD. "
+    + "Jam perps (dari " + esc(b.perps.sumber_harga) + "): " + fmtJam(b.perps.jam_run) + ". "
+    + "Kedua jam ditampilkan supaya tidak menyesatkan: harga spot live, harga perps dari ledger.</p>"
+    + "<p><strong>Spread: " + fmt(b.spread_persen, 4) + " % (" + fmt(b.spread_bps, 2) + " bps).</strong> "
+    + "<strong>TIDAK masuk ke skor.</strong></p>";
+  if (b.peringatan_likuiditas) h += "<div class='peringatan'>Peringatan likuiditas: " + esc(b.peringatan_likuiditas) + "</div>";
+  if (b.catatan_pool) h += "<p class='kecil'>" + esc(b.catatan_pool) + "</p>";
+  h += "<p class='kecil'>Sumber: basis-onchain.json (spot dari CoinGecko /onchain; perps dari ledger-snapshots.jsonl).</p>";
+  isi("basis-isi", h);
+}
+
+function renderDecision(hasil) {
+  if (!hasil.ok) {
+    isi("decision-isi", kotakGagal("Gagal memuat decisions.jsonl - decision log tidak dapat ditampilkan."));
+    return;
+  }
+  var rows = hasil.data;
+  if (rows.length === 0) {
+    isi("decision-isi", "<div class='kotak'>Belum ada keputusan di decisions.jsonl.</div>");
+    return;
+  }
+  var terbaru = rows.slice(-20).reverse();
+  var t = "<table><thead><tr><th>Jam</th><th>Pasangan</th><th>Keputusan</th><th class='num'>Skor total</th><th class='num'>Skor funding</th><th class='num'>Skor basis</th><th class='num'>Skor Delta OI</th><th>Gate</th><th>Alasan</th></tr></thead><tbody>";
+  for (var i = 0; i < terbaru.length; i++) {
+    var d = terbaru[i];
+    var sub = d.sub_skor || {};
+    var gate = Array.isArray(d.gate) && d.gate.length > 0 ? d.gate.join(", ") : "-";
+    t += "<tr><td>" + fmtJam(d.jam) + "</td><td>" + esc(d.pasangan) + "</td><td>" + esc(d.keputusan) + "</td><td class='num'>" + fmt(d.skor_total, 2) + "</td><td class='num'>" + fmt(sub.funding, 2) + "</td><td class='num'>" + fmt(sub.basis, 2) + "</td><td class='num'>" + fmt(sub.delta_oi, 2) + "</td><td>" + esc(gate) + "</td><td>" + esc(d.alasan) + "</td></tr>";
+  }
+  t += "</tbody></table>";
+  t += "<p class='kecil'>Menampilkan " + terbaru.length + " keputusan terbaru dari " + rows.length + " baris. Sumber: decisions.jsonl.</p>";
+  isi("decision-isi", t);
+}
+
+function renderStatusMuat() {
+  var el = document.getElementById("status-muat");
+  if (gagalMuat.length === 0) {
+    el.textContent = "Semua data berhasil dimuat.";
+    el.className = "ok";
+  } else {
+    el.textContent = "Gagal memuat: " + gagalMuat.join(", ") + ". Panel yang datanya gagal dimuat menampilkan pesannya sendiri di bawah.";
+    el.className = "gagal";
+  }
+}
+
+function bungkus(promise, namaFile) {
+  return promise.then(function (data) {
+    return { ok: true, data: data };
+  }).catch(function (err) {
+    gagalMuat.push(namaFile);
+    return { ok: false, error: err };
+  });
+}
+
+Promise.all([
+  bungkus(muatJson("scanned-pairs.json"), "scanned-pairs.json"),
+  bungkus(muatJson("monitor-state.json"), "monitor-state.json"),
+  bungkus(muatJsonl("alert-log.json"), "alert-log.json"),
+  bungkus(muatJson("paper-positions.json"), "paper-positions.json"),
+  bungkus(muatJsonl("paper-trades.jsonl"), "paper-trades.jsonl"),
+  bungkus(muatJsonl("ledger-snapshots.jsonl"), "ledger-snapshots.jsonl"),
+  bungkus(muatJson("basis-onchain.json"), "basis-onchain.json"),
+  bungkus(muatJsonl("decisions.jsonl"), "decisions.jsonl")
+]).then(function (r) {
+  renderScan(r[0]);
+  renderMonitor(r[1], r[2]);
+  renderPaper(r[3], r[4], r[5]);
+  renderBasis(r[6]);
+  renderDecision(r[7]);
+  renderStatusMuat();
+});
+</script>
+</body>
+</html>

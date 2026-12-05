@@ -1,0 +1,18 @@
+{
+  "name": "longtail-perps",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scanner dan monitor paper perps (unified) — long tail.",
+  "scripts": {
+    "check": "for f in *.mjs src/*.mjs; do [ -f $f ] && node --check $f; done; echo check OK",
+    "test": "node --test test-scanner.mjs test-ledger.mjs test-env.mjs test-monitor.mjs test-paper.mjs test-basis-onchain.mjs test-jalur-error.mjs",
+    "ledger": "node ledger-snapshot.mjs",
+    "monitor": "node monitor-funding.mjs",
+    "paper": "node paper-perps.mjs",
+    "basis": "node basis-onchain.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

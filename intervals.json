@@ -1,0 +1,38 @@
+{
+  "tanggal_cek": "2026-12-05",
+  "catatan": "Interval funding per venue, terverifikasi dari sumber resmi masing-masing venue pada 2026-12-05. Catatan: OKX dapat menyesuaikan frekuensi funding otomatis (1/2/4/8 jam) per kontrak -- nilai 8 jam di sini adalah default.",
+  "venues": [
+    {
+      "nama": "Binance Futures",
+      "kunci": "binance",
+      "interval_jam": 8,
+      "jadwal_utc": ["00:00", "08:00", "16:00"],
+      "sumber": "Binance Futures trading UI (BTCUSDT): label 'Funding (8h)' + countdown ke settlement 08:00 UTC. Artikel FAQ 360033525751 tidak ditemukan; dokumen API GitHub Pages sudah tidak ada.",
+      "terverifikasi": true
+    },
+    {
+      "nama": "Bybit",
+      "kunci": "bybit",
+      "interval_jam": 8,
+      "jadwal_utc": ["00:00", "08:00", "16:00"],
+      "sumber": "Bybit V5 API Docs -- Get Tickers: fundingIntervalHour '8' pada contoh respons (BTCUSD); nextFundingTime contoh pada 08:00 UTC.",
+      "terverifikasi": true
+    },
+    {
+      "nama": "OKX",
+      "kunci": "okx",
+      "interval_jam": 8,
+      "jadwal_utc": ["00:00", "08:00", "16:00"],
+      "sumber": "OKX Help -- Perpetual funding fee mechanism (diperbarui 28 Okt 2026): 'charged or paid out every 8 hours (00:00, 08:00, and 16:00 UTC) by default'; OKX Learn 'What is a funding rate?' (12 Nov 2026) menyebut eight-hour default.",
+      "terverifikasi": true
+    },
+    {
+      "nama": "Hyperliquid",
+      "kunci": "hyperliquid",
+      "interval_jam": 1,
+      "jadwal_utc": ["setiap jam"],
+      "sumber": "Hyperliquid Docs (GitBook) -- Funding: 'The funding rate on Hyperliquid is paid every hour.' dan 'The funding interval is 1 hour.'",
+      "terverifikasi": true
+    }
+  ]
+}
