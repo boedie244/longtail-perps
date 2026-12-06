@@ -12,14 +12,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDT",
-    "venue": "CoinUp.io (Futures)",
+    "pasangan": "SOL_USDT",
+    "venue": "KCEX (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USDT",
-    "venue": "KCEX (Futures)",
+    "pasangan": "SOL-USDT",
+    "venue": "CoinUp.io (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -78,26 +78,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USD",
-    "venue": "EVEDEX",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SOL_USDT",
     "venue": "Ourbit (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDT",
-    "venue": "HTX Futures",
+    "pasangan": "SOL-USD",
+    "venue": "EVEDEX",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SOL-PERPUSDT",
     "venue": "BYDFi (Futures)",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL-USDT",
+    "venue": "HTX Futures",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -144,8 +144,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "SOL-USDT",
+    "venue": "Bitrue (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -156,14 +156,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDT",
-    "venue": "Bitrue (Futures)",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SOL_USDT",
-    "venue": "Hotcoin (Futures)",
+    "venue": "AlphaX (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -180,8 +174,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "SOL_USDT",
+    "venue": "Hotcoin (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -192,20 +186,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "SOL/USDT",
+    "venue": "PrimeXBT",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "SOLUSDCM",
     "venue": "KuCoin Futures",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USDC",
-    "venue": "Lighter",
+    "pasangan": "SOL-SWAP-USDC",
+    "venue": "Toobit Futures",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-SWAP-USDC",
-    "venue": "Toobit Futures",
+    "pasangan": "SOL_USDC",
+    "venue": "Lighter",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -218,12 +218,6 @@
   {
     "pasangan": "SOL-USD",
     "venue": "dYdX Chain",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SOL_USDC",
-    "venue": "IO Trader",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -252,20 +246,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLUSD_CM",
-    "venue": "Bitget Futures",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SOL-PERP-USDT",
     "venue": "BTSE (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLPERP_CMCBL",
+    "pasangan": "SOLUSD_CM",
     "venue": "Bitget Futures",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL_USDC",
+    "venue": "IO Trader",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -282,6 +276,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "SOLPERP_CMCBL",
+    "venue": "Bitget Futures",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "SOL-PERP_USD",
     "venue": "LeveX (Futures)",
     "coin_id": "solana",
@@ -294,14 +294,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-PERP",
-    "venue": "Kalshi",
+    "pasangan": "SOLUSD-PERP",
+    "venue": "Bitstamp by Robinhood (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLUSD-PERP",
-    "venue": "Bitstamp by Robinhood (Futures)",
+    "pasangan": "SOL-PERP",
+    "venue": "Kalshi",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -312,8 +312,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLUSDT",
-    "venue": "LBank (Futures)",
+    "pasangan": "SOLUSD-PERP",
+    "venue": "Crypto.com Exchange (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -324,8 +324,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLUSD-PERP",
-    "venue": "Crypto.com Exchange (Futures)",
+    "pasangan": "SOLUSDT",
+    "venue": "LBank (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -349,19 +349,25 @@
   },
   {
     "pasangan": "SOL-USDT",
-    "venue": "BBX",
+    "venue": "XOX",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SOL-USDT",
-    "venue": "XOX",
+    "venue": "BBX",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SOL_USDG",
     "venue": "Robinhood Chain Lighter (Futures)",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL-PERPUSDC",
+    "venue": "BYDFi (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -378,8 +384,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL/USD[USDC-USDC]",
-    "venue": "GMX Perpetuals V2 (Solana)",
+    "pasangan": "SOL-PERP",
+    "venue": "RWAperp",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL-USDC",
+    "venue": "Niza.fun (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -396,14 +408,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-PERP",
-    "venue": "RWAperp",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SOL-USDC",
-    "venue": "Niza.fun (Futures)",
+    "pasangan": "SOL/USD[USDC-USDC]",
+    "venue": "GMX Perpetuals V2 (Solana)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -414,7 +420,7 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-PERPUSDC",
+    "pasangan": "SOL-PERPUSD",
     "venue": "BYDFi (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
@@ -432,26 +438,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USDC",
-    "venue": "KCEX (Futures)",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SOL/USD [SOL-USDC]",
     "venue": "GMX Perpetuals V2 (Arbitrum)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USD",
-    "venue": "Arcus (Futures)",
+    "pasangan": "SOL_USDC",
+    "venue": "KCEX (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-PERPUSD",
-    "venue": "BYDFi (Futures)",
+    "pasangan": "SOL-USD",
+    "venue": "Arcus (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -474,14 +474,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USDC",
-    "venue": "Bitunix Futures",
+    "pasangan": "SOL-USDC-PERP",
+    "venue": "Bullish (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDC-PERP",
-    "venue": "Bullish (Futures)",
+    "pasangan": "SOL_USDC",
+    "venue": "Bitunix Futures",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -510,26 +510,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDT.PERP",
-    "venue": "Flipster",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SOL-USD",
     "venue": "SoDEX (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USD.P",
-    "venue": "Ondo Perps",
+    "pasangan": "SOL-USDT.PERP",
+    "venue": "Flipster",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "SOL-USD.P",
+    "venue": "Ondo Perps",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -542,6 +536,12 @@
   {
     "pasangan": "SOLUSDTPERP",
     "venue": "VALR Futures",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -582,14 +582,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL/USD [USDC]",
-    "venue": "gTrade (Arbitrum)",
+    "pasangan": "SOLUSDCPERP",
+    "venue": "Gemini Derivatives",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOLUSDCPERP",
-    "venue": "Gemini Derivatives",
+    "pasangan": "SOL/USD [SOL-USDC]",
+    "venue": "GMX Perpetuals V2 (Avalanche)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -600,14 +600,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-TON-PERP",
-    "venue": "Storm Trade",
+    "pasangan": "SOL/USD [USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL/USD [SOL-USDC]",
-    "venue": "GMX Perpetuals V2 (Avalanche)",
+    "pasangan": "SOL-TON-PERP",
+    "venue": "Storm Trade",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -636,13 +636,19 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "SOL-USDT-PERP",
+    "venue": "Storm Trade",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "SOL-PERP",
     "venue": "Dipcoin (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SOL-USDT-PERP",
+    "pasangan": "SOL-NOT-PERP",
     "venue": "Storm Trade",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
@@ -667,6 +673,12 @@
   },
   {
     "pasangan": "SOL-USD",
+    "venue": "Margin Trade (Futures)",
+    "coin_id": "solana",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SOL-USD",
     "venue": "Katana Perps",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
@@ -680,12 +692,6 @@
   {
     "pasangan": "SOL/USD [USDC]",
     "venue": "gTrade (Polygon)",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SOL-USD",
-    "venue": "Margin Trade (Futures)",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -716,12 +722,6 @@
   {
     "pasangan": "SOLUSDT",
     "venue": "Delta Exchange (Futures)",
-    "coin_id": "solana",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SOL-NOT-PERP",
-    "venue": "Storm Trade",
     "coin_id": "solana",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -768,26 +768,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC/USDT",
-    "venue": "CoinW (Futures)",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "ZEC-USDT",
     "venue": "BingX (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC_USDT",
-    "venue": "MEXC (Futures)",
+    "pasangan": "ZEC/USDT",
+    "venue": "CoinW (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "ZEC_USDT",
-    "venue": "KCEX (Futures)",
+    "venue": "MEXC (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -816,6 +810,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "ZEC_USDT",
+    "venue": "KCEX (Futures)",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "ZECUSDTM",
     "venue": "KuCoin Futures",
     "coin_id": "zcash",
@@ -840,14 +840,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-PERP",
-    "venue": "Variational Omni",
+    "pasangan": "ZEC_USDT_PERP",
+    "venue": "BitKan (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC_USDT_PERP",
-    "venue": "BitKan (Futures)",
+    "pasangan": "ZEC-PERP",
+    "venue": "Variational Omni",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -870,6 +870,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "ZEC-USDT",
+    "venue": "Aster (Futures)",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "ZEC_USDT",
     "venue": "Antarctic ",
     "coin_id": "zcash",
@@ -888,12 +894,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USDT",
-    "venue": "Aster (Futures)",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "ZEC-PERP",
     "venue": "Kalshi",
     "coin_id": "zcash",
@@ -906,14 +906,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZECUSDT",
-    "venue": "LBank (Futures)",
+    "pasangan": "ZEC/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "ZEC_USDT_PERP",
     "venue": "GRVT",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "ZECUSDT",
+    "venue": "LBank (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -930,20 +936,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC/USDT",
-    "venue": "PrimeXBT",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "ZEC-USD",
     "venue": "Arcus (Futures)",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "ZEC-USDT",
-    "venue": "XOX",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -955,7 +949,13 @@
   },
   {
     "pasangan": "ZEC-USDT",
-    "venue": "HTX Futures",
+    "venue": "XOX",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "ZEC_USDC",
+    "venue": "IO Trader",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -966,8 +966,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC/USDC",
-    "venue": "RISEx",
+    "pasangan": "ZEC-USDT",
+    "venue": "HTX Futures",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -984,14 +984,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC_USDC",
-    "venue": "IO Trader",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "ZEC-PERP-USDT",
-    "venue": "BTSE (Futures)",
+    "pasangan": "ZEC-USD",
+    "venue": "EVEDEX",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1002,8 +996,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USD",
-    "venue": "EVEDEX",
+    "pasangan": "ZEC-PERP-USDT",
+    "venue": "BTSE (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1044,6 +1038,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "ZEC/USDC",
+    "venue": "RISEx",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "ZECF0:USTF0",
     "venue": "Bitfinex (Futures)",
     "coin_id": "zcash",
@@ -1052,6 +1052,12 @@
   {
     "pasangan": "ZECUSDT",
     "venue": "ApeX Omni",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "ZEC-PERP_USDT0",
+    "venue": "Nado",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1074,12 +1080,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-PERP_USDT0",
-    "venue": "Nado",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "ZEC-USDC",
     "venue": "edgeX",
     "coin_id": "zcash",
@@ -1092,14 +1092,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC/USD [USDC]",
-    "venue": "gTrade (Base)",
+    "pasangan": "ZEC-USD",
+    "venue": "dYdX Chain",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USD",
-    "venue": "dYdX Chain",
+    "pasangan": "ZEC-TON-PERP",
+    "venue": "Storm Trade",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1116,8 +1116,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-TON-PERP",
-    "venue": "Storm Trade",
+    "pasangan": "ZEC/USD [USDG]",
+    "venue": "GMX Perpetuals V2 (Arbitrum)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1128,20 +1128,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC/USD [USDG]",
-    "venue": "GMX Perpetuals V2 (Arbitrum)",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "ZEC/USD [USDC]",
     "venue": "gTrade (Arbitrum)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USD",
-    "venue": "Strike Finance",
+    "pasangan": "ZEC_USDT",
+    "venue": "Hotcoin (Futures)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1152,8 +1146,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC_USDT",
-    "venue": "Hotcoin (Futures)",
+    "pasangan": "ZEC-USD",
+    "venue": "Strike Finance",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1170,14 +1164,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USDT.PERP",
-    "venue": "Flipster",
-    "coin_id": "zcash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "ZECUSD-PERP",
-    "venue": "Bitstamp by Robinhood (Futures)",
+    "pasangan": "ZEC/USD [USDC]",
+    "venue": "gTrade (Base)",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1194,20 +1182,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "ZECUSD-PERP",
+    "venue": "Bitstamp by Robinhood (Futures)",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "ZEC-PERP",
     "venue": "Decibel",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC-USD",
-    "venue": "Katana Perps",
+    "pasangan": "ZEC_USDT",
+    "venue": "Gate DEX",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "ZEC_USDT",
-    "venue": "Gate DEX",
+    "pasangan": "ZEC-USD",
+    "venue": "Katana Perps",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1220,6 +1214,12 @@
   {
     "pasangan": "ZEC-USDT-PERP",
     "venue": "Storm Trade",
+    "coin_id": "zcash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "ZEC-USDT.PERP",
+    "venue": "Flipster",
     "coin_id": "zcash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1296,26 +1296,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-USDT",
-    "venue": "BingX (Futures)",
-    "coin_id": "hyperliquid",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "HYPE-PERP",
     "venue": "Variational Omni",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-SWAP-USDT",
-    "venue": "Toobit Futures",
+    "pasangan": "HYPE-USDT",
+    "venue": "BingX (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDT",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "HYPE-SWAP-USDT",
+    "venue": "Toobit Futures",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1350,14 +1344,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDT",
-    "venue": "Ourbit (Futures)",
+    "pasangan": "HYPE_USDT_PERP",
+    "venue": "BitKan (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDT_PERP",
-    "venue": "BitKan (Futures)",
+    "pasangan": "HYPE_USDC",
+    "venue": "Lighter",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1368,8 +1362,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDC",
-    "venue": "Lighter",
+    "pasangan": "HYPE_USDT",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1393,7 +1387,7 @@
   },
   {
     "pasangan": "HYPE-USDT",
-    "venue": "BBX",
+    "venue": "BloFin (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1405,7 +1399,7 @@
   },
   {
     "pasangan": "HYPE-USDT",
-    "venue": "BloFin (Futures)",
+    "venue": "BBX",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1418,6 +1412,12 @@
   {
     "pasangan": "HYPEUSDT",
     "venue": "Deepcoin (Derivatives)",
+    "coin_id": "hyperliquid",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "HYPE_USDT",
+    "venue": "Ourbit (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1446,26 +1446,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDT",
-    "venue": "Antarctic ",
-    "coin_id": "hyperliquid",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "HYPE-PERP",
     "venue": "Kalshi",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDG",
-    "venue": "Robinhood Chain Lighter (Futures)",
+    "pasangan": "HYPE_USDT",
+    "venue": "Antarctic ",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-PERPUSDT",
-    "venue": "BYDFi (Futures)",
+    "pasangan": "HYPE_USDG",
+    "venue": "Robinhood Chain Lighter (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1494,6 +1488,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "HYPE-PERPUSDT",
+    "venue": "BYDFi (Futures)",
+    "coin_id": "hyperliquid",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "HYPE/USDC",
     "venue": "RISEx",
     "coin_id": "hyperliquid",
@@ -1512,20 +1512,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPEUSDT",
-    "venue": "LBank (Futures)",
-    "coin_id": "hyperliquid",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "HYPE-USDT",
     "venue": "Bitrue (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-USDT",
-    "venue": "HTX Futures",
+    "pasangan": "HYPEUSDT",
+    "venue": "LBank (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1536,8 +1530,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDC",
-    "venue": "IO Trader",
+    "pasangan": "HYPE-USDT",
+    "venue": "HTX Futures",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1560,20 +1554,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "10",
-    "venue": "Polymarket Perps",
-    "coin_id": "hyperliquid",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "HYPE-PERP",
     "venue": "Aevo",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "10",
+    "venue": "Polymarket Perps",
+    "coin_id": "hyperliquid",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "HYPE_USDT",
     "venue": "Hotcoin (Futures)",
+    "coin_id": "hyperliquid",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "HYPE_USDC",
+    "venue": "IO Trader",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1614,8 +1614,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-PERP",
-    "venue": "Orderly (Derivatives)",
+    "pasangan": "HYPE-USDC",
+    "venue": "Niza.fun (Futures)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1626,20 +1626,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE-USDC",
-    "venue": "Niza.fun (Futures)",
-    "coin_id": "hyperliquid",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "HYPE-USD.P",
-    "venue": "Ondo Perps",
+    "pasangan": "HYPE-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "HYPE-USD",
     "venue": "SoDEX (Futures)",
+    "coin_id": "hyperliquid",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "HYPE-USD.P",
+    "venue": "Ondo Perps",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1722,14 +1722,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE/USD [USDC]",
-    "venue": "gTrade (Arbitrum)",
+    "pasangan": "HYPE_USDT",
+    "venue": "Gate DEX",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "HYPE_USDT",
-    "venue": "Gate DEX",
+    "pasangan": "HYPE/USD [USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "hyperliquid",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1812,14 +1812,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP_USDT",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "XRPUSDT",
+    "venue": "Deepcoin (Derivatives)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRPUSDT",
-    "venue": "Deepcoin (Derivatives)",
+    "pasangan": "XRP_USDT",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1890,6 +1890,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "XRP-PERPUSDT",
+    "venue": "BYDFi (Futures)",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "XRP-USD",
     "venue": "EVEDEX",
     "coin_id": "ripple",
@@ -1898,12 +1904,6 @@
   {
     "pasangan": "XRP_USDT",
     "venue": "Ourbit (Futures)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP-PERPUSDT",
-    "venue": "BYDFi (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -1932,14 +1932,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "PF_XRPUSD",
+    "venue": "Kraken (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "PF_XRPUSD",
-    "venue": "Kraken (Futures)",
+    "pasangan": "XRP_USDT",
+    "venue": "AlphaX (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2040,6 +2040,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "XRPUSDT",
+    "venue": "LBank (Futures)",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "XRP_USDT",
     "venue": "Antarctic ",
     "coin_id": "ripple",
@@ -2052,20 +2058,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRPUSDT",
-    "venue": "LBank (Futures)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "XRP_USDC",
     "venue": "KCEX (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP_USD",
-    "venue": "Bitunix Futures",
+    "pasangan": "XRP_USDC",
+    "venue": "MEXC (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2076,20 +2076,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "XRP_USD",
+    "venue": "Bitunix Futures",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "XRPUSD-PERP",
     "venue": "Bitstamp by Robinhood (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "XRP_USD",
+    "venue": "Hotcoin (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP_USD",
-    "venue": "Hotcoin (Futures)",
+    "pasangan": "XRP/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2108,12 +2114,6 @@
   {
     "pasangan": "XRP-PERP_USD",
     "venue": "LeveX (Futures)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP_USDC",
-    "venue": "MEXC (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2148,12 +2148,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRPF0:USTF0",
-    "venue": "Bitfinex (Futures)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "XRP-PERP-USDT",
     "venue": "BTSE (Futures)",
     "coin_id": "ripple",
@@ -2162,6 +2156,12 @@
   {
     "pasangan": "XRP-USD",
     "venue": "Extended",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "XRPF0:USTF0",
+    "venue": "Bitfinex (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2184,20 +2184,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "XRP_USDG",
+    "venue": "Robinhood Chain Lighter (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "XRP-USD",
     "venue": "dYdX Chain",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP_USDG",
-    "venue": "Robinhood Chain Lighter (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2214,8 +2208,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP-USDC",
-    "venue": "BingX (Futures)",
+    "pasangan": "XRP/USD [USDG]",
+    "venue": "GMX Perpetuals V2 (Arbitrum)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2226,8 +2220,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "XRP_USD",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "XRP-USDC",
+    "venue": "BingX (Futures)",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "XRP-PERP",
     "venue": "Decibel",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "XRP-USD",
+    "venue": "Arcus (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2239,19 +2251,7 @@
   },
   {
     "pasangan": "XRP-USD",
-    "venue": "Arcus (Futures)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP-USD",
     "venue": "HTX Futures",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP-USD [FXRP]",
-    "venue": "SparkDEX Perps",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2262,8 +2262,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP/USD [USDG]",
-    "venue": "GMX Perpetuals V2 (Arbitrum)",
+    "pasangan": "XRP-USD [FXRP]",
+    "venue": "SparkDEX Perps",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2286,14 +2286,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP/USDC",
-    "venue": "RISEx",
+    "pasangan": "XRPUSDTPERP",
+    "venue": "VALR Futures",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRPUSDTPERP",
-    "venue": "VALR Futures",
+    "pasangan": "XRP/USDC",
+    "venue": "RISEx",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2304,8 +2304,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP-PERP",
-    "venue": "Orderly (Derivatives)",
+    "pasangan": "XRP-USDC",
+    "venue": "Niza.fun (Futures)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2316,8 +2316,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP-USDC",
-    "venue": "Niza.fun (Futures)",
+    "pasangan": "XRP-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2364,6 +2364,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "XRP/USD [WAVAX-USDC]",
+    "venue": "GMX Perpetuals V2 (Avalanche)",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "XRP/USD [USDC]",
     "venue": "gTrade (Arbitrum)",
     "coin_id": "ripple",
@@ -2388,20 +2394,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "XRP-USD-PERP",
-    "venue": "Paradex",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "XRP/USD [WAVAX-USDC]",
-    "venue": "GMX Perpetuals V2 (Avalanche)",
-    "coin_id": "ripple",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "XRP_USDT",
     "venue": "Gate DEX",
+    "coin_id": "ripple",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "XRP-USD-PERP",
+    "venue": "Paradex",
     "coin_id": "ripple",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2640,14 +2640,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX-USD",
-    "venue": "EVEDEX",
+    "pasangan": "AVAX_USDC",
+    "venue": "KCEX (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX_USDC",
-    "venue": "KCEX (Futures)",
+    "pasangan": "AVAX-USD",
+    "venue": "EVEDEX",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2694,38 +2694,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX_USD",
-    "venue": "MEXC (Futures)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "AVAX-PERPUSDC",
     "venue": "Phemex (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX_USDT",
-    "venue": "XT.COM (Derivatives)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "AVAX_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "AVAX_USD",
+    "venue": "MEXC (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "AVAX-USDT",
     "venue": "Bitrue (Futures)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "AVAX_USDT",
-    "venue": "Ourbit (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2743,6 +2725,12 @@
   },
   {
     "pasangan": "AVAX_USDT",
+    "venue": "AlphaX (Futures)",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "AVAX_USDT",
     "venue": "Antarctic ",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
@@ -2750,6 +2738,12 @@
   {
     "pasangan": "AVAXPERP_CMCBL",
     "venue": "Bitget Futures",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "AVAX_USDT",
+    "venue": "Ourbit (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2778,12 +2772,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAXUSD-PERP",
-    "venue": "Bitstamp by Robinhood (Futures)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "AVAX-PERP_USDC",
     "venue": "Pacifica",
     "coin_id": "avalanche-2",
@@ -2792,6 +2780,12 @@
   {
     "pasangan": "AVAX_USDT",
     "venue": "Hotcoin (Futures)",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "AVAXUSD-PERP",
+    "venue": "Bitstamp by Robinhood (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2844,6 +2838,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "AVAX_USDT",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "AVAX-PERP_USDT0",
     "venue": "Nado",
     "coin_id": "avalanche-2",
@@ -2868,12 +2868,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX_USD",
-    "venue": "XT.COM (Derivatives)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "AVAX-USD",
     "venue": "dYdX Chain",
     "coin_id": "avalanche-2",
@@ -2886,14 +2880,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX-PERP",
-    "venue": "Orderly (Derivatives)",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "AVAX-PERP",
-    "venue": "RWAperp",
+    "pasangan": "AVAX_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2904,20 +2892,32 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "AVAX-PERP",
+    "venue": "RWAperp",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "AVAX-PERP",
+    "venue": "Orderly (Derivatives)",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "AVAX-USDC",
     "venue": "BingX (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX/USD [USDC]",
-    "venue": "gTrade (Arbitrum)",
+    "pasangan": "AVAX-USD",
+    "venue": "Arcus (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX-USD",
-    "venue": "Arcus (Futures)",
+    "pasangan": "AVAX/USD [USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2952,20 +2952,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAXUSDCPERP",
-    "venue": "Gemini Derivatives",
-    "coin_id": "avalanche-2",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "AVAX/USD[USDC-USDC]",
     "venue": "GMX Perpetuals V2 (Solana)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "PERP_AVAX_USDT",
-    "venue": "WOO X (Futures)",
+    "pasangan": "AVAXUSDCPERP",
+    "venue": "Gemini Derivatives",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -2976,8 +2970,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX/USD [WAVAX]",
-    "venue": "GMX Perpetuals V2 (Avalanche)",
+    "pasangan": "PERP_AVAX_USDT",
+    "venue": "WOO X (Futures)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3000,8 +2994,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "AVAX-USDT.PERP",
-    "venue": "Flipster",
+    "pasangan": "AVAX/USD [WAVAX]",
+    "venue": "GMX Perpetuals V2 (Avalanche)",
     "coin_id": "avalanche-2",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3036,6 +3030,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "AVAX-USDT.PERP",
+    "venue": "Flipster",
+    "coin_id": "avalanche-2",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "BNB-USDT-PERPETUAL",
     "venue": "OrangeX Futures",
     "coin_id": "binancecoin",
@@ -3066,12 +3066,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB/USDT",
-    "venue": "CoinW (Futures)",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "BNB_PERP",
     "venue": "WhiteBIT Futures",
     "coin_id": "binancecoin",
@@ -3086,6 +3080,12 @@
   {
     "pasangan": "BNB_USDT",
     "venue": "Ourbit (Futures)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BNB/USDT",
+    "venue": "CoinW (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3108,12 +3108,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB_USDT",
-    "venue": "XT.COM (Derivatives)",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "BNB_USDT_PERP",
     "venue": "BitKan (Futures)",
     "coin_id": "binancecoin",
@@ -3126,14 +3120,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB_USDC",
-    "venue": "IO Trader",
+    "pasangan": "BNB_USDT",
+    "venue": "KCEX (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BNB_USDT",
-    "venue": "KCEX (Futures)",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BNB_USDC",
+    "venue": "IO Trader",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3168,6 +3168,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "BNB-USDT",
+    "venue": "Bitrue (Futures)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "BNB_USDC",
     "venue": "Lighter",
     "coin_id": "binancecoin",
@@ -3175,19 +3181,7 @@
   },
   {
     "pasangan": "BNB-USDT",
-    "venue": "Bitrue (Futures)",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB-USDT",
     "venue": "Aster (Futures)",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB_USDT",
-    "venue": "AlphaX (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3200,6 +3194,12 @@
   {
     "pasangan": "BNB-PERPUSDT",
     "venue": "BYDFi (Futures)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BNB_USDT",
+    "venue": "AlphaX (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3264,14 +3264,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB-PERP",
-    "venue": "Kalshi",
+    "pasangan": "BNB-USDC",
+    "venue": "BingX (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB-USDC",
-    "venue": "BingX (Futures)",
+    "pasangan": "BNB-PERP",
+    "venue": "Kalshi",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3282,20 +3282,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB-PERP_USDT0",
-    "venue": "Nado",
+    "pasangan": "BNB_USD",
+    "venue": "Bitunix Futures",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BNB",
     "venue": "Phoenix",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB_USD",
-    "venue": "Bitunix Futures",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3308,6 +3302,12 @@
   {
     "pasangan": "BNBUSDT",
     "venue": "LBank (Futures)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BNB-PERP_USDT0",
+    "venue": "Nado",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3336,8 +3336,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB-PERP",
-    "venue": "Orderly (Derivatives)",
+    "pasangan": "BNB-USDC",
+    "venue": "Niza.fun (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3348,20 +3348,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB-USDC",
-    "venue": "Niza.fun (Futures)",
+    "pasangan": "BNB-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BNB_USDT",
     "venue": "Hotcoin (Futures)",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB_USD",
-    "venue": "XT.COM (Derivatives)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3390,6 +3384,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "BNB/USDT",
+    "venue": "PrimeXBT",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "BNB-USD.P",
     "venue": "Ondo Perps",
     "coin_id": "binancecoin",
@@ -3402,20 +3402,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "BNB_USDG",
+    "venue": "Robinhood Chain Lighter (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BNB_USDC",
     "venue": "Bitunix Futures",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB_USDG",
-    "venue": "Robinhood Chain Lighter (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3468,6 +3462,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "BNB_USD",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "BNB/USDC PERP",
     "venue": "Helix (Futures)",
     "coin_id": "binancecoin",
@@ -3482,6 +3482,12 @@
   {
     "pasangan": "BNB/USD [BNB-USDC]",
     "venue": "GMX Perpetuals V2 (Arbitrum)",
+    "coin_id": "binancecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BNB/USD [500X][USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3558,20 +3564,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BNB/USD [500X][USDC]",
-    "venue": "gTrade (Arbitrum)",
+    "pasangan": "BNB-USDT",
+    "venue": "CoinUp.io (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BNB-USD",
     "venue": "Coincall",
-    "coin_id": "binancecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BNB-USDT",
-    "venue": "CoinUp.io (Futures)",
     "coin_id": "binancecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3648,20 +3648,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR_USDT",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "NEARUSDT",
+    "venue": "Deepcoin (Derivatives)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "NEAR_USDT",
     "venue": "Ourbit (Futures)",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEARUSDT",
-    "venue": "Deepcoin (Derivatives)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3684,14 +3678,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR_USDC",
-    "venue": "Lighter",
+    "pasangan": "NEAR_USDT",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "PF_NEARUSD",
     "venue": "Kraken (Futures)",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "NEAR_USDC",
+    "venue": "Lighter",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3708,14 +3708,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-USDT",
-    "venue": "BloFin (Futures)",
+    "pasangan": "NEAR_USDC",
+    "venue": "IO Trader",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR_USDC",
-    "venue": "IO Trader",
+    "pasangan": "NEAR-USDT",
+    "venue": "BloFin (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3732,6 +3732,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "NEAR-USD",
+    "venue": "EVEDEX",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "NEAR_USDT",
     "venue": "AlphaX (Futures)",
     "coin_id": "near",
@@ -3740,12 +3746,6 @@
   {
     "pasangan": "NEAR_USDC-PERPETUAL",
     "venue": "Deribit",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEAR-USD",
-    "venue": "EVEDEX",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3840,14 +3840,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-USD",
-    "venue": "SoDEX (Futures)",
+    "pasangan": "NEAR-PERP_USDT0",
+    "venue": "Nado",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-PERP_USDT0",
-    "venue": "Nado",
+    "pasangan": "NEAR-USD",
+    "venue": "SoDEX (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3876,20 +3876,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR_USDC",
-    "venue": "MEXC (Futures)",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "NEAR_USD1",
     "venue": "MEXC (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "NEAR_USDC",
+    "venue": "MEXC (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3924,6 +3918,18 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "NEAR_USD",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "NEAR-USDT",
+    "venue": "Bitrue (Futures)",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "NEAR-PERP_USDC",
     "venue": "Pacifica",
     "coin_id": "near",
@@ -3937,7 +3943,7 @@
   },
   {
     "pasangan": "NEAR-USDT",
-    "venue": "Bitrue (Futures)",
+    "venue": "BBX",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3948,38 +3954,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-USDT",
-    "venue": "BBX",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEARUSD-PERP",
-    "venue": "Bitstamp by Robinhood (Futures)",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "NEAR/USD[WGMX-USDC]",
     "venue": "GMX Perpetuals V2 (Solana)",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEAR-PERP",
-    "venue": "Orderly (Derivatives)",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEAR-PERP",
-    "venue": "RWAperp",
-    "coin_id": "near",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "NEAR-USDC",
-    "venue": "Niza.fun (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -3990,8 +3966,32 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "NEAR-USDC",
+    "venue": "Niza.fun (Futures)",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "NEAR-PERP",
+    "venue": "RWAperp",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "NEAR-PERP",
+    "venue": "Orderly (Derivatives)",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "NEAR-USD.P",
     "venue": "Ondo Perps",
+    "coin_id": "near",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "NEARUSD-PERP",
+    "venue": "Bitstamp by Robinhood (Futures)",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4014,14 +4014,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-USD-PERP",
-    "venue": "Paradex",
+    "pasangan": "NEAR-PERP",
+    "venue": "Decibel",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "NEAR-PERP",
-    "venue": "Decibel",
+    "pasangan": "NEAR-USD-PERP",
+    "venue": "Paradex",
     "coin_id": "near",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4195,13 +4195,13 @@
   },
   {
     "pasangan": "DOGE_USDT",
-    "venue": "Ourbit (Futures)",
+    "venue": "KCEX (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE_USDT",
-    "venue": "KCEX (Futures)",
+    "venue": "Ourbit (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4224,20 +4224,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-PERPUSDT",
-    "venue": "BYDFi (Futures)",
+    "pasangan": "PF_DOGEUSD",
+    "venue": "Kraken (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE_USDT",
     "venue": "AlphaX (Futures)",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "PF_DOGEUSD",
-    "venue": "Kraken (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4256,6 +4250,18 @@
   {
     "pasangan": "DOGE-PERP_USDT",
     "venue": "LeveX (Futures)",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "DOGE-PERPUSDT",
+    "venue": "BYDFi (Futures)",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "DOGE_USDC",
+    "venue": "IO Trader",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4290,20 +4296,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE_USDC",
-    "venue": "IO Trader",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "DOGE-USD",
     "venue": "EVEDEX",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "DOGE-PERPUSD",
-    "venue": "BYDFi (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4314,8 +4308,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "DOGE-USDT",
+    "venue": "Bitrue (Futures)",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "DOGE_USDT",
     "venue": "Antarctic ",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "DOGE-PERPUSD",
+    "venue": "BYDFi (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4326,26 +4332,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-USDT",
-    "venue": "Bitrue (Futures)",
+    "pasangan": "DOGE-PERP",
+    "venue": "Globe (Derivatives)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE_USD",
     "venue": "Bitunix Futures",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "DOGE_USDC-PERPETUAL",
-    "venue": "Deribit",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "DOGE-PERP",
-    "venue": "Globe (Derivatives)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4392,14 +4386,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-USD",
-    "venue": "HTX Futures",
+    "pasangan": "DOGE/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "DOGE-USD",
+    "venue": "HTX Futures",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4412,6 +4406,12 @@
   {
     "pasangan": "DOGE_USDT_PERP",
     "venue": "GRVT",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "DOGE_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4441,13 +4441,13 @@
   },
   {
     "pasangan": "DOGE-USDT",
-    "venue": "BBX",
+    "venue": "XOX",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE-USDT",
-    "venue": "XOX",
+    "venue": "BBX",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4476,8 +4476,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "60",
-    "venue": "Polymarket Perps",
+    "pasangan": "DOGE-USDT.PERP",
+    "venue": "Flipster",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4494,8 +4494,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-USDT.PERP",
-    "venue": "Flipster",
+    "pasangan": "60",
+    "venue": "Polymarket Perps",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4512,14 +4512,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-PERP",
-    "venue": "Decibel",
+    "pasangan": "DOGE/USD [WETH-USDC]",
+    "venue": "GMX Perpetuals V2 (Arbitrum)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE_USD",
     "venue": "Hotcoin (Futures)",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "DOGE-PERP",
+    "venue": "Decibel",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4536,14 +4542,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE-PERP",
-    "venue": "Orderly (Derivatives)",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "DOGE-PERP",
-    "venue": "RWAperp",
+    "pasangan": "DOGE_USDC",
+    "venue": "MEXC (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4554,14 +4554,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE_USDC",
-    "venue": "MEXC (Futures)",
+    "pasangan": "DOGE-PERP",
+    "venue": "RWAperp",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE",
-    "venue": "Phoenix",
+    "pasangan": "DOGE-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4572,14 +4572,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE_USDC",
-    "venue": "Bitunix Futures",
+    "pasangan": "DOGE",
+    "venue": "Phoenix",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "DOGE/USD [WETH-USDC]",
-    "venue": "GMX Perpetuals V2 (Arbitrum)",
+    "pasangan": "DOGE_USDC",
+    "venue": "Bitunix Futures",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4603,25 +4603,19 @@
   },
   {
     "pasangan": "DOGE-USD",
-    "venue": "Arcus (Futures)",
+    "venue": "Strike Finance",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE-USD",
-    "venue": "Strike Finance",
+    "venue": "Arcus (Futures)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "DOGE/USDC PERP",
     "venue": "Helix (Futures)",
-    "coin_id": "dogecoin",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "DOGE_USD",
-    "venue": "XT.COM (Derivatives)",
     "coin_id": "dogecoin",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4746,6 +4740,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "DOGE_USDC-PERPETUAL",
+    "venue": "Deribit",
+    "coin_id": "dogecoin",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "LINK-PERPUSDT",
     "venue": "Tapbit (Futures)",
     "coin_id": "chainlink",
@@ -4794,14 +4794,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-USDT",
-    "venue": "BingX (Futures)",
+    "pasangan": "LINK_USDT",
+    "venue": "MEXC (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDT",
-    "venue": "MEXC (Futures)",
+    "pasangan": "LINK-USDT",
+    "venue": "BingX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4812,14 +4812,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK/USDT",
-    "venue": "CoinW (Futures)",
+    "pasangan": "LINK-USDT",
+    "venue": "WEEX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-USDT",
-    "venue": "WEEX (Futures)",
+    "pasangan": "LINK/USDT",
+    "venue": "CoinW (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4860,14 +4860,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDT",
-    "venue": "Bitunix Futures",
+    "pasangan": "LINK-USD",
+    "venue": "EVEDEX",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-USD",
-    "venue": "EVEDEX",
+    "pasangan": "LINK_USDT",
+    "venue": "Bitunix Futures",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4878,20 +4878,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERP",
-    "venue": "Variational Omni",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "LINK_USDC-PERPETUAL",
-    "venue": "Deribit",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "LINK-USDT",
-    "venue": "BloFin (Futures)",
+    "pasangan": "LINK-PERPUSDT",
+    "venue": "BYDFi (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4902,14 +4890,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "LINK-PERP",
+    "venue": "Variational Omni",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERPUSDT",
-    "venue": "BYDFi (Futures)",
+    "pasangan": "LINK-USDT",
+    "venue": "BloFin (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4926,14 +4914,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERP",
-    "venue": "Kalshi",
+    "pasangan": "LINK_USDT",
+    "venue": "AlphaX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDT",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "LINK_USDC-PERPETUAL",
+    "venue": "Deribit",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK-PERP",
+    "venue": "Kalshi",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4952,6 +4946,12 @@
   {
     "pasangan": "LINK-PERP_USD",
     "venue": "LeveX (Futures)",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK_USDT",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -4992,14 +4992,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDT_PERP",
-    "venue": "GRVT",
+    "pasangan": "LINKUSD-PERP",
+    "venue": "Bitstamp by Robinhood (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINKUSD-PERP",
-    "venue": "Bitstamp by Robinhood (Futures)",
+    "pasangan": "LINK_USDT_PERP",
+    "venue": "GRVT",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5034,14 +5034,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERP_USDT",
-    "venue": "LeveX (Futures)",
+    "pasangan": "LINK_USD",
+    "venue": "MEXC (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USD",
-    "venue": "MEXC (Futures)",
+    "pasangan": "LINK-PERP_USDT",
+    "venue": "LeveX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5082,20 +5082,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK/USDT",
-    "venue": "PrimeXBT",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "LINK-PERP-USDT",
     "venue": "BTSE (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "LINK/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5106,25 +5100,25 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USDC_PERP",
-    "venue": "Backpack (Futures)",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "LINK-PERP_USDT0",
     "venue": "Nado",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK_USD",
-    "venue": "Bitunix Futures",
+    "pasangan": "LINK_USDC_PERP",
+    "venue": "Backpack (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "LINK_USDC",
+    "venue": "Bitunix Futures",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK_USD",
     "venue": "Bitunix Futures",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
@@ -5136,14 +5130,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERP",
-    "venue": "Orderly (Derivatives)",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "LINK-PERP",
-    "venue": "RWAperp",
+    "pasangan": "LINK-PERP_USDC",
+    "venue": "LeveX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5154,20 +5142,26 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK-PERP_USDC",
-    "venue": "LeveX (Futures)",
+    "pasangan": "LINK-PERP",
+    "venue": "RWAperp",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK-PERP",
+    "venue": "Orderly (Derivatives)",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "79",
     "venue": "Polymarket Perps",
-    "coin_id": "chainlink",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "LINK-USDC",
-    "venue": "BingX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5186,6 +5180,12 @@
   {
     "pasangan": "LINKUSDT",
     "venue": "ApeX Omni",
+    "coin_id": "chainlink",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "LINK-USDC",
+    "venue": "BingX (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5220,14 +5220,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK/USDC PERP",
-    "venue": "Helix (Futures)",
+    "pasangan": "LINK/USD [USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "LINK/USD [USDC]",
-    "venue": "gTrade (Arbitrum)",
+    "pasangan": "LINK/USDC PERP",
+    "venue": "Helix (Futures)",
     "coin_id": "chainlink",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5358,12 +5358,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI/USDT",
-    "venue": "CoinW (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SUIUSDTM",
     "venue": "KuCoin Futures",
     "coin_id": "sui",
@@ -5372,6 +5366,12 @@
   {
     "pasangan": "SUI-USDT",
     "venue": "BingX (Futures)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI/USDT",
+    "venue": "CoinW (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5394,32 +5394,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-PERP",
-    "venue": "Phemex (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SUI_USDT",
     "venue": "Ourbit (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-PERPUSDT",
+    "pasangan": "SUI-PERP",
     "venue": "Phemex (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI_USDT",
-    "venue": "XT.COM (Derivatives)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SUI_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "SUI-PERPUSDT",
+    "venue": "Phemex (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5436,8 +5424,32 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "SUI_USDT",
+    "venue": "AlphaX (Futures)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI_USDC",
+    "venue": "IO Trader",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI_USDT",
+    "venue": "XT.COM (Derivatives)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "SUI_USDT_PERP",
     "venue": "BitKan (Futures)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI-USDT",
+    "venue": "BloFin (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5449,13 +5461,7 @@
   },
   {
     "pasangan": "SUI-USDT",
-    "venue": "BloFin (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SUI_USDC",
-    "venue": "IO Trader",
+    "venue": "Bitrue (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5472,20 +5478,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-USDT",
-    "venue": "Bitrue (Futures)",
+    "pasangan": "SUI_USDT",
+    "venue": "Bitunix Futures",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SUI_USD",
     "venue": "MEXC (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SUI_USDT",
-    "venue": "Bitunix Futures",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5514,14 +5514,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI_USDT",
-    "venue": "Antarctic ",
+    "pasangan": "SUI-PERP",
+    "venue": "Kalshi",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-PERP",
-    "venue": "Kalshi",
+    "pasangan": "SUI_USDT",
+    "venue": "Antarctic ",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5616,26 +5616,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI_USDC_PERP",
-    "venue": "Backpack (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "SUIUSDCM",
     "venue": "KuCoin Futures",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUIUSDT",
-    "venue": "LBank (Futures)",
+    "pasangan": "SUI_USDC_PERP",
+    "venue": "Backpack (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-USDC",
-    "venue": "BingX (Futures)",
+    "pasangan": "SUIUSDT",
+    "venue": "LBank (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5658,14 +5652,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-USD",
-    "venue": "Extended",
+    "pasangan": "SUI-USDC",
+    "venue": "BingX (Futures)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SUI_USDG",
     "venue": "Robinhood Chain Lighter (Futures)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI-USD",
+    "venue": "Extended",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5688,14 +5688,8 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-USD",
-    "venue": "Arcus (Futures)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SUI-PERP",
-    "venue": "Orderly (Derivatives)",
+    "pasangan": "SUI_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5712,14 +5706,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-USD",
-    "venue": "dYdX Chain",
+    "pasangan": "SUI-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "SUI-USD",
+    "venue": "Arcus (Futures)",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI-USD",
+    "venue": "dYdX Chain",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5779,12 +5779,6 @@
   },
   {
     "pasangan": "SUI/USD [USDC]",
-    "venue": "gTrade (Arbitrum)",
-    "coin_id": "sui",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "SUI/USD [USDC]",
     "venue": "gTrade (Base)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
@@ -5802,14 +5796,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "SUI/USD[USDC-USDC]",
+    "venue": "GMX Perpetuals V2 (Solana)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI/USD[USDC-USDC]",
-    "venue": "GMX Perpetuals V2 (Solana)",
+    "pasangan": "SUI/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5832,14 +5826,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "SUI-TON-PERP",
-    "venue": "Storm Trade",
+    "pasangan": "SUI/USD [USDC]",
+    "venue": "gTrade (Arbitrum)",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "SUI_USDT",
     "venue": "Gate DEX",
+    "coin_id": "sui",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "SUI-TON-PERP",
+    "venue": "Storm Trade",
     "coin_id": "sui",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5946,12 +5946,6 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USDT",
-    "venue": "Ourbit (Futures)",
-    "coin_id": "bitcoin-cash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "BCH-PERPUSDT",
     "venue": "Phemex (Futures)",
     "coin_id": "bitcoin-cash",
@@ -5959,7 +5953,7 @@
   },
   {
     "pasangan": "BCH_USDT",
-    "venue": "XT.COM (Derivatives)",
+    "venue": "Ourbit (Futures)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -5988,14 +5982,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH-PERP_USD",
-    "venue": "LeveX (Futures)",
+    "pasangan": "BCH_USDT",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USDC",
-    "venue": "IO Trader",
+    "pasangan": "BCH-PERP_USD",
+    "venue": "LeveX (Futures)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6024,6 +6018,12 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
+    "pasangan": "BCH_USDC",
+    "venue": "IO Trader",
+    "coin_id": "bitcoin-cash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
     "pasangan": "BCH-USD",
     "venue": "EVEDEX",
     "coin_id": "bitcoin-cash",
@@ -6042,20 +6042,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USDC-PERPETUAL",
-    "venue": "Deribit",
-    "coin_id": "bitcoin-cash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "BCH-USDT",
     "venue": "HTX Futures",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USD",
-    "venue": "XT.COM (Derivatives)",
+    "pasangan": "BCH_USDC-PERPETUAL",
+    "venue": "Deribit",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6067,13 +6061,13 @@
   },
   {
     "pasangan": "BCH-USDT",
-    "venue": "XOX",
+    "venue": "BBX",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BCH-USDT",
-    "venue": "BBX",
+    "venue": "XOX",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6098,6 +6092,12 @@
   {
     "pasangan": "BCH_USDC",
     "venue": "Lighter",
+    "coin_id": "bitcoin-cash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BCH_USD",
+    "venue": "XT.COM (Derivatives)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6132,14 +6132,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH-PERPUSDT",
-    "venue": "BYDFi (Futures)",
+    "pasangan": "BCH_USDT",
+    "venue": "AlphaX (Futures)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USDT",
-    "venue": "AlphaX (Futures)",
+    "pasangan": "BCH-PERPUSDT",
+    "venue": "BYDFi (Futures)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6156,14 +6156,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH_USD",
-    "venue": "Bitunix Futures",
+    "pasangan": "BCH-USD",
+    "venue": "dYdX Chain",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH-USD",
-    "venue": "dYdX Chain",
+    "pasangan": "BCH_USD",
+    "venue": "Bitunix Futures",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6180,20 +6180,14 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH/USD [BTC-USDC]",
-    "venue": "GMX Perpetuals V2 (Arbitrum)",
-    "coin_id": "bitcoin-cash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
     "pasangan": "BCH_USDC",
     "venue": "Bitunix Futures",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH/USDT",
-    "venue": "PrimeXBT",
+    "pasangan": "BCH/USD [BTC-USDC]",
+    "venue": "GMX Perpetuals V2 (Arbitrum)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6204,20 +6198,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH/USD[WSOL-USDC]",
-    "venue": "GMX Perpetuals V2 (Solana)",
-    "coin_id": "bitcoin-cash",
-    "alasan": "interval venue tidak terverifikasi"
-  },
-  {
-    "pasangan": "BCHUSDT",
-    "venue": "ApeX Omni",
+    "pasangan": "BCH/USDT",
+    "venue": "PrimeXBT",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BCH-USD",
     "venue": "SoDEX (Futures)",
+    "coin_id": "bitcoin-cash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BCHUSDT",
+    "venue": "ApeX Omni",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
@@ -6240,14 +6234,20 @@
     "alasan": "interval venue tidak terverifikasi"
   },
   {
-    "pasangan": "BCH-PERP",
-    "venue": "Orderly (Derivatives)",
+    "pasangan": "BCH/USD[WSOL-USDC]",
+    "venue": "GMX Perpetuals V2 (Solana)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },
   {
     "pasangan": "BCH-PERP",
     "venue": "RWAperp",
+    "coin_id": "bitcoin-cash",
+    "alasan": "interval venue tidak terverifikasi"
+  },
+  {
+    "pasangan": "BCH-PERP",
+    "venue": "Orderly (Derivatives)",
     "coin_id": "bitcoin-cash",
     "alasan": "interval venue tidak terverifikasi"
   },

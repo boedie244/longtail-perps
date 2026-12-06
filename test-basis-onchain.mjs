@@ -274,3 +274,49 @@ test("buatBarisLogSpread: tanpa jam -> null; hitungSelisihMenit: 170 menit; jam 
   assert.equal(hitungSelisihMenit("bukan jam", "2026-12-05T00:22:08.161Z"), null);
   assert.equal(hitungSelisihMenit("2026-12-05T03:12:34.930Z", null), null);
 });
+
+test("perps live dipakai saat tersedia; umur segar -> tidak basi", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const hasil = await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool], tickers: [{ symbol: "SOLUSDT", market: "Binance (Futures)", price: "57.10", volume_24h: 5000000000, last_traded_at: "2026-12-05T03:10:00.000Z" }] }), jam: "2026-12-05T03:12:34.930Z" });
+  assert.equal(hasil.perps.harga, 57.10);
+  assert.equal(hasil.perps.sumber_harga, "CoinGecko /derivatives live");
+  assert.equal(hasil.perps.perps_basi, false);
+  assert.ok(dekat(hasil.perps.umur_perps_menit, 2.6));
+});
+
+test("fallback ledger saat live gagal (fetch melempar)", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const dasar = stubFetchUntuk({ pools: [s.pool] });
+  const fetchGagalLive = async (url) => {
+    if (String(url).includes("/derivatives")) throw new Error("CoinGecko 429 untuk /derivatives");
+    return dasar(url);
+  };
+  const hasil = await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: fetchGagalLive, jam: "2026-12-05T03:12:34.930Z" });
+  assert.equal(hasil.perps.harga, 56.73);
+  assert.equal(hasil.perps.sumber_harga, "ledger-snapshots.jsonl");
+  assert.equal(hasil.perps.perps_basi, true);
+  assert.ok(dekat(hasil.perps.umur_perps_menit, 170.4));
+});
+
+test("flag basi muncul saat umur perps live > 30 menit", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const hasil = await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool], tickers: [{ symbol: "SOLUSDT", market: "Binance (Futures)", price: "57.10", volume_24h: 5000000000, last_traded_at: "2026-12-05T01:12:34.930Z" }] }), jam: "2026-12-05T03:12:34.930Z" });
+  assert.equal(hasil.perps.harga, 57.10);
+  assert.equal(hasil.perps.perps_basi, true);
+  assert.ok(dekat(hasil.perps.umur_perps_menit, 120));
+  const barisLog = bacaLog(s.fileLog).map((l) => JSON.parse(l));
+  assert.equal(barisLog[0].perps_basi, true);
+  assert.ok(dekat(barisLog[0].umur_perps_menit, 120));
+});
+
+test("tidak ada flag basi saat umur perps live 5 menit", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const hasil = await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool], tickers: [{ symbol: "SOLUSDT", market: "Binance (Futures)", price: "57.10", volume_24h: 5000000000, last_traded_at: "2026-12-05T03:07:34.930Z" }] }), jam: "2026-12-05T03:12:34.930Z" });
+  assert.equal(hasil.perps.harga, 57.10);
+  assert.equal(hasil.perps.perps_basi, false);
+  assert.ok(dekat(hasil.perps.umur_perps_menit, 5));
+});

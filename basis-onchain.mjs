@@ -3,9 +3,10 @@
 // (skor_tidak_terpengaruh: true di basis-onchain.json).
 // Spot: GET /onchain/networks/solana/tokens/{SOL_MINT}/pools, pilih pool
 // SOL/USDC atau SOL/USDT dengan reserve_in_usd terbesar.
-// Perps: pasangan SOL teratas (volume_24j terbesar) -- pasangan diambil dari
-// scanned-pairs.json, harga + volume dari baris terbaru ledger-snapshots.jsonl;
-// bila pasangan tidak ada di ledger, fallback 1 panggilan /derivatives live.
+// Perps: harga live dari /derivatives (1 panggilan); bila live gagal,
+// fallback ke pasangan SOL teratas (volume_24j terbesar) dari
+// scanned-pairs.json + baris terbaru ledger-snapshots.jsonl. Harga perps
+// yang umurnya > 30 menit ditandai perps_basi: true.
 // Bila run gagal, basis-onchain.json lama TIDAK disentuh dan proses keluar
 // dengan kode non-nol.
 
@@ -24,6 +25,7 @@ export const FILE_LEDGER = "ledger-snapshots.jsonl";
 export const FILE_OUT = "basis-onchain.json";
 export const FILE_LOG_SPREAD = "spread-segar.jsonl";
 export const AMBANG_RESERVE_USD = 1_000_000;
+export const AMBANG_BASI_MENIT = 30;
 
 function angka(x) {
   if (x === null || x === undefined || x === "") return null;
@@ -106,6 +108,7 @@ export function pilihPerpsTeratas(scanned, barisLedger) {
         harga: harga,
         volume_24j: vol,
         jam_run: baris.jam_run || null,
+        jam_harga: baris.jam_run || null,
         sumber_harga: "ledger-snapshots.jsonl",
       };
     }
@@ -144,6 +147,7 @@ export async function ambilPerpsSolLive({ fetchFn = fetch, apiDasar = API_DASAR,
         harga: harga,
         volume_24j: vol,
         jam_run: null,
+        jam_harga: t.last_traded_at || t.updated_at || null,
         sumber_harga: "CoinGecko /derivatives live",
       };
     }
@@ -217,7 +221,7 @@ export function buatBarisLogSpread(hasil) {
   const hargaPerps = Number(perps.harga);
   if (!Number.isFinite(hargaSpot) || !Number.isFinite(hargaPerps)) return null;
   const jamSpot = spot.jam || hasil.jam || null;
-  const jamPerps = perps.jam_run || null;
+  const jamPerps = perps.jam_harga || perps.jam_run || null;
   if (!jamSpot || !jamPerps) return null;
   const selisih = hitungSelisihMenit(jamSpot, jamPerps);
   if (selisih == null) return null;
@@ -230,6 +234,8 @@ export function buatBarisLogSpread(hasil) {
     spread_pct: spreadPct,
     spread_bps: spreadBps,
     selisih_waktu_menit: Math.round(selisih * 10) / 10,
+    umur_perps_menit: Math.round(selisih * 10) / 10,
+    perps_basi: selisih > AMBANG_BASI_MENIT,
     sumber: "basis-onchain.json (CoinGecko /onchain + ledger-snapshots.jsonl)",
   };
 }
@@ -247,11 +253,22 @@ export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = F
   }
   const scanned = bacaJsonLokal(fileScanned);
   const barisLedger = bacaJsonl(fileLedger);
-  let perps = pilihPerpsTeratas(scanned, barisLedger);
-  if (!perps) perps = await ambilPerpsSolLive({ fetchFn: fetchFn, apiDasar: apiDasar, headers: headers });
+  let perps = null;
+  try {
+    perps = await ambilPerpsSolLive({ fetchFn: fetchFn, apiDasar: apiDasar, headers: headers });
+  } catch (e) {
+    console.warn("peringatan: harga perps live gagal (" + e.message + ") -- fallback ke ledger.");
+  }
+  if (!perps) perps = pilihPerpsTeratas(scanned, barisLedger);
+  if (!perps) throw new Error("tidak ada harga perps SOL (live gagal dan ledger kosong)");
   const spot = await ambilSpotSol({ fetchFn: fetchFn, apiDasar: apiDasar, headers: headers });
   const spread = hitungSpread(perps.harga, spot.pool.harga_spot_usd);
   if (!spread) throw new Error("spread tidak bisa dihitung (harga spot/perps tidak valid)");
+  // Umur harga perps (menit) dari timestamp harga; bila tidak ada
+  // timestamp, pakai waktu ambil (jam) sehingga umur = 0.
+  const jamPerps = perps.jam_harga || perps.jam_run || jam;
+  const umurPerps = hitungSelisihMenit(jam, jamPerps);
+  const perpsBasi = umurPerps !== null && umurPerps > AMBANG_BASI_MENIT;
   const poolLama = spot.pool_orca_lama;
   const masihTerbesar = poolLama !== null && poolLama.alamat_pool === spot.pool.alamat_pool;
   const catatanPool = masihTerbesar
@@ -280,6 +297,9 @@ export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = F
       harga: perps.harga,
       volume_24j: perps.volume_24j,
       jam_run: perps.jam_run,
+      jam_harga: jamPerps,
+      umur_perps_menit: umurPerps === null ? null : Math.round(umurPerps * 10) / 10,
+      perps_basi: perpsBasi,
       sumber_harga: perps.sumber_harga,
     },
     spread_persen: spread.spread_persen,

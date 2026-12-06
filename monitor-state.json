@@ -1,9 +1,9 @@
 {
-  "status": "tenang",
+  "status": "alert",
   "pasangan_dicek": 87,
-  "pasangan_alert": 0,
-  "funding_maks": -0.11754,
+  "pasangan_alert": 1,
+  "funding_maks": -0.158619,
   "funding_maks_pasangan": "BCH BCHUSD_PERP @ Binance (Futures)",
   "alert_baru": 0,
-  "jam_run_terakhir": "2026-12-06T00:11:18.557Z"
+  "jam_run_terakhir": "2026-12-06T03:08:11.548Z"
 }
