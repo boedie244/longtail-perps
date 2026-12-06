@@ -32,20 +32,20 @@ export function cekHardGate({ jamRun, jamUpdate, fundingPersenPerHari }) {
   const updateMs = keMs(jamUpdate);
   if (runMs === null) {
     gate.push("jam_run_tidak_bisa_dibaca");
-    alasan.push("jam_run tidak bisa dibaca");
+    alasan.push("run time unreadable");
   }
   if (updateMs === null) {
     gate.push("data_basi");
-    alasan.push("jam_update tidak bisa dibaca");
+    alasan.push("update time unreadable");
   } else if (runMs !== null && runMs - updateMs > BATAS_BASI_MS) {
     gate.push("data_basi");
     alasan.push(
-      `data basi: jam_update ${new Date(updateMs).toISOString()} lebih dari 24 jam sebelum jam_run ${new Date(runMs).toISOString()}`,
+      `stale data: update time ${new Date(updateMs).toISOString()} is more than 24 hours before run time ${new Date(runMs).toISOString()}`,
     );
   }
   if (typeof fundingPersenPerHari === "number" && Math.abs(fundingPersenPerHari) > BATAS_FUNDING_EKSTREM) {
     gate.push("funding_ekstrem");
-    alasan.push(`funding ekstrem: |funding %/hari| ${Math.abs(fundingPersenPerHari)} > ${BATAS_FUNDING_EKSTREM}`);
+    alasan.push(`extreme funding: |funding %/day| ${Math.abs(fundingPersenPerHari)} > ${BATAS_FUNDING_EKSTREM}`);
   }
   return { lolos: gate.length === 0, gate, alasan: alasan.join("; ") };
 }

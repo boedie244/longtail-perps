@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { hitungSpread, pilihPoolTerbesar, pilihPerpsTeratas, jalankanBasis, SOL_MINT, USDC_MINT, USDT_MINT, POOL_ORCA_LAMA } from "./basis-onchain.mjs";
+import { hitungSpread, pilihPoolTerbesar, pilihPerpsTeratas, jalankanBasis, buatBarisLogSpread, FILE_LOG_SPREAD, hitungSelisihMenit, SOL_MINT, USDC_MINT, USDT_MINT, POOL_ORCA_LAMA } from "./basis-onchain.mjs";
 
 function dekat(a, b) {
   return Math.abs(a - b) < 1e-9;
@@ -188,4 +188,89 @@ test("run gagal: file lama tidak disentuh dan jalankanBasis melempar", async () 
   };
   await assert.rejects(() => jalankanBasis({ fileScanned: fileScanned, fileLedger: fileLedger, fileOut: fileOut, fetchFn: fetchGagal, jam: "2026-12-05T01:45:00.000Z" }));
   assert.equal(readFileSync(fileOut, "utf8"), sentinel);
+});
+
+// ---- Opsi 4: log spread segar ----
+
+function siapkanBasisLog(dir) {
+  const scanned = { semua_diskor: [
+    { coin_id: "solana", pasangan: "SOLUSDT", venue: "Binance (Futures)" },
+  ] };
+  const fileScanned = join(dir, "scanned-pairs.json");
+  const fileLedger = join(dir, "ledger-snapshots.jsonl");
+  const fileOut = join(dir, "basis-onchain.json");
+  const fileLog = join(dir, "spread-segar.jsonl");
+  writeFileSync(fileScanned, JSON.stringify(scanned));
+  const barisLedger = [
+    { token: "SOL", venue: "Binance (Futures)", symbol: "SOLUSDT", harga: 56.73, volume_24j: 4123397503, jam_run: "2026-12-05T00:22:08.161Z" },
+  ];
+  writeFileSync(fileLedger, barisLedger.map((b) => JSON.stringify(b)).join(String.fromCharCode(10)) + String.fromCharCode(10));
+  const pool = buatPool({ alamat: POOL_ORCA_LAMA, nama: "SOL / USDC", baseMint: SOL_MINT, quoteMint: USDC_MINT, dex: "orca", reserve: "13279474", hargaBase: "56.125", hargaQuote: "1", vol24: "236833204" });
+  return { fileScanned, fileLedger, fileOut, fileLog, pool };
+}
+
+function bacaLog(fileLog) {
+  return readFileSync(fileLog, "utf8").trim().split(String.fromCharCode(10));
+}
+
+test("log spread: run sukses menambah 1 baris ke spread-segar.jsonl", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const hasil = await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool] }), jam: "2026-12-05T03:12:34.930Z" });
+  assert.equal(hasil.spot.harga_usd, 56.125);
+  const isiLog = bacaLog(s.fileLog);
+  assert.equal(isiLog.length, 1);
+  const baris = JSON.parse(isiLog[0]);
+  assert.equal(baris.jam_run, "2026-12-05T03:12:34.930Z");
+  assert.equal(baris.harga_spot, 56.125);
+  assert.equal(baris.jam_spot, "2026-12-05T03:12:34.930Z");
+  assert.equal(baris.harga_perps, 56.73);
+  assert.equal(baris.jam_perps, "2026-12-05T00:22:08.161Z");
+  assert.ok(dekat(baris.spread_pct, hasil.spread_persen));
+  assert.ok(dekat(baris.spread_bps, hasil.spread_bps));
+  assert.equal(baris.selisih_waktu_menit, 170.4);
+  assert.match(baris.sumber, /basis-onchain\.json/);
+  assert.equal(FILE_LOG_SPREAD, "spread-segar.jsonl");
+});
+
+test("log spread: append-only, run kedua menambah baris tanpa mengubah baris pertama", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  const opsi = { fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool] }) };
+  await jalankanBasis({ ...opsi, jam: "2026-12-05T03:12:34.930Z" });
+  const isi1 = readFileSync(s.fileLog, "utf8");
+  await jalankanBasis({ ...opsi, jam: "2026-12-05T04:12:34.930Z" });
+  const isi2 = readFileSync(s.fileLog, "utf8");
+  const baris2 = bacaLog(s.fileLog);
+  assert.equal(baris2.length, 2);
+  assert.ok(isi2.startsWith(isi1));
+  assert.equal(JSON.parse(baris2[0]).jam_run, "2026-12-05T03:12:34.930Z");
+  assert.equal(JSON.parse(baris2[1]).jam_run, "2026-12-05T04:12:34.930Z");
+});
+
+test("log spread: run gagal tidak mengubah log", async () => {
+  const dir = buatDirTes();
+  const s = siapkanBasisLog(dir);
+  await jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: stubFetchUntuk({ pools: [s.pool] }), jam: "2026-12-05T03:12:34.930Z" });
+  const isi1 = readFileSync(s.fileLog, "utf8");
+  assert.equal(bacaLog(s.fileLog).length, 1);
+  await assert.rejects(() => jalankanBasis({ fileScanned: s.fileScanned, fileLedger: s.fileLedger, fileOut: s.fileOut, fileLogSpread: s.fileLog, fetchFn: async () => { throw new Error("jaringan putus"); }, jam: "2026-12-05T05:12:34.930Z" }));
+  assert.equal(readFileSync(s.fileLog, "utf8"), isi1);
+});
+
+test("buatBarisLogSpread: tanpa jam -> null; hitungSelisihMenit: 170 menit; jam tidak bisa dibaca -> null", () => {
+  assert.equal(buatBarisLogSpread(null), null);
+  assert.equal(buatBarisLogSpread({}), null);
+  const hasil = { jam: "2026-12-05T03:12:34.930Z", spot: { harga_usd: 56.125, jam: "2026-12-05T03:12:34.930Z" }, perps: { harga: 56.73, jam_run: "2026-12-05T00:22:08.161Z" }, spread_persen: 1.078, spread_bps: 107.8 };
+  const baris = buatBarisLogSpread(hasil);
+  assert.equal(baris.jam_run, "2026-12-05T03:12:34.930Z");
+  assert.equal(baris.harga_spot, 56.125);
+  assert.equal(baris.jam_spot, "2026-12-05T03:12:34.930Z");
+  assert.equal(baris.harga_perps, 56.73);
+  assert.equal(baris.jam_perps, "2026-12-05T00:22:08.161Z");
+  assert.ok(dekat(baris.spread_pct, 1.078));
+  assert.equal(baris.selisih_waktu_menit, 170.4);
+  assert.ok(Math.abs(hitungSelisihMenit("2026-12-05T03:12:34.930Z", "2026-12-05T00:22:08.161Z") - 170.44615) < 1e-6);
+  assert.equal(hitungSelisihMenit("bukan jam", "2026-12-05T00:22:08.161Z"), null);
+  assert.equal(hitungSelisihMenit("2026-12-05T03:12:34.930Z", null), null);
 });

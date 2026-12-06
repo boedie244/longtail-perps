@@ -25,6 +25,14 @@ Produk membaca spot SOL on-chain dari pool Orca SOL/USDC lewat endpoint onchain 
 
 Produk perps unified: scanner mencari token perps yang menarik → monitor funding → paper perps (simulasi dengan saldo virtual, tanpa uang sungguhan).
 
+Produk ini masih tahap paper trading (uji coba): semua posisi memakai uang virtual 10.000 USDC, belum ada uang beneran, dan tidak ada order yang dikirim ke exchange mana pun. Trading dengan uang beneran butuh API key dari exchange, yang produk ini tidak punya.
+
+### Auto-trading paper
+
+Auto-trading membuka posisi paper secara otomatis dari hasil scanner terbaru: pasangan harus lolos gate (skor total >= 40 DAN |funding %/hari| >= 0,05) dan aturan arah C memberi LONG atau SHORT. Margin 50 USDC per posisi, leverage 2x, maks 3 posisi terbuka barengan, dan posisi ditutup otomatis setelah 24 jam. Semua tetap uang virtual; tidak ada order ke exchange.
+
+Catatan jujur: aturan arah C belum pernah menyala di data live sejauh ini (semua pasangan lolos masih "tidak entry"), jadi belum ada posisi otomatis yang terbuka. Fitur ini jalan saat sinyal arah muncul.
+
 ## Desain final
 
 - Skor 0–100 = rata-rata 3 sub-skor:
@@ -67,3 +75,14 @@ File yang dibaca halaman: scanned-pairs.json, ledger-snapshots.jsonl, decisions.
 Penanganan gagal muat: tiap file dimuat terpisah - satu gagal tidak memblokir panel lain; kegagalan dikumpulkan dan ditampilkan di #status-muat ("Gagal memuat: ..."); panel yang datanya gagal menampilkan pesannya sendiri (decision log membedakan file kosong vs gagal muat; gagal muat alert-log.json tampil sebagai kotak merah, bukan kosong diam-diam).
 
 Catatan keamanan: server hanya menyajikan folder `public/`; file `.env` (kunci API) TIDAK ada di folder itu dan tidak bisa diakses lewat server (HTTP 404).
+
+## Opsi 4 — Spread sebagai konteks alert (bukan skor, bukan alert baru)
+
+Spread SOL (selisih harga perps vs harga spot SOL di DEX) dipakai HANYA sebagai konteks di dalam alert funding, bukan sebagai skor dan bukan sebagai jenis alert baru.
+
+- Divergensi = selisih harga perps vs harga spot SOL di DEX, dalam persen (positif berarti harga perps di atas harga spot). TIDAK ADA ambang divergensi di sini — ambang TIDAK ditebak dari diskusi; ambang nanti ditentukan dari log spread-segar.jsonl.
+- monitor-funding.mjs: tiap alert di alert-log.json membawa `konteks_spread` dari basis-onchain.json terbaru: spread_pct, spread_bps, harga spot + jam spot, harga perps + jam perps, selisih_waktu_menit (umur harga perps terhadap harga spot), perps_basi (true bila harga perps lebih tua dari harga spot lebih dari 60 menit — label tampilan saja, bukan ambang), definisi, dan teks peringatan slippage dalam bahasa sehari-hari ("Perhatian: harga perps SOL X% di atas/di bawah harga spot SOL di DEX... kalau masuk sekarang, harga eksekusi bisa meleset sekitar segitu"). Bila file basis tidak ada / spread tidak tersedia, alert tetap jalan TANPA konteks spread (konteks_spread null; tidak ada angka palsu).
+- Panel Peringatan di index.html menampilkan konteks spread yang sama (teks peringatan, spread %, kedua jam, umur menit, dan definisi). Bila konteks tidak tersedia, panel menampilkan "Konteks spread SOL tidak tersedia untuk alert ini."
+- basis-onchain.mjs: tiap run yang BERHASIL menambahkan SATU baris append-only ke spread-segar.jsonl: jam_run, harga_spot, jam_spot, harga_perps, jam_perps, spread_pct, spread_bps, selisih_waktu_menit, sumber. File lama tidak pernah ditulis ulang. Bila run basis gagal, file log tidak berubah.
+- Catatan jujur: spread HANYA untuk SOL (satu-satunya underlying yang punya kaki onchain). 10 underlying lain tidak punya konteks spread di alertnya.
+- Siklus per jam tetap scanner → ledger → monitor → basis (monitor membaca basis-onchain.json terbaru yang tersedia).

@@ -262,5 +262,5 @@ test("normalisasiPasangan: basis dari price/index; basis mentah dicatat dan di-f
   assert.equal(pJanggal.basis_persen_mentah, 50);
   assert.equal(pJanggal.selisih_basis_persen, 50);
   assert.equal(pJanggal.basis_mencurigakan, true);
-  assert.ok(pJanggal.alasan.includes("mencurigakan"));
+  assert.ok(pJanggal.alasan.includes("suspicious"));
 });

@@ -155,6 +155,7 @@ export async function bukaPosisi({
   fileTrades = FILE_TRADES,
   fetchFn = fetch,
   jam = new Date().toISOString(),
+  otomatis = false,
 } = {}) {
   if (arah !== "long" && arah !== "short") throw new Error("arah harus long atau short");
   const lev = Number(leverage);
@@ -209,6 +210,7 @@ export async function bukaPosisi({
     pnl: 0,
     saldo_sesudah: saldoBaru,
     sumber_harga: infoHarga.sumber,
+    ...(otomatis ? { otomatis: true } : {}),
   });
   return { posisi, saldo_usdc: saldoBaru };
 }
@@ -226,6 +228,7 @@ export async function tutupPosisi({
   fileTrades = FILE_TRADES,
   fetchFn = fetch,
   jam = new Date().toISOString(),
+  otomatis = false,
 } = {}) {
   const state = bacaState(fileState);
   let posisi = null;
@@ -267,6 +270,7 @@ export async function tutupPosisi({
     pnl,
     saldo_sesudah: saldoBaru,
     sumber_harga: infoHarga.sumber,
+    ...(otomatis ? { otomatis: true } : {}),
   });
   return { posisi, harga_tutup: hargaTutup, pnl, saldo_usdc: saldoBaru };
 }
@@ -284,6 +288,7 @@ export async function terapkanFunding({
   fileState = FILE_POSITIONS,
   fileTrades = FILE_TRADES,
   jam = new Date().toISOString(),
+  otomatis = false,
 } = {}) {
   const state = bacaState(fileState);
   if (state.posisi.length === 0) return { diterapkan: 0, hasil: [] };
@@ -334,6 +339,7 @@ export async function terapkanFunding({
       interval_jam: intervalJam,
       saldo_sesudah: state.saldo_usdc,
       sumber_harga: FILE_LEDGER,
+      ...(otomatis ? { otomatis: true } : {}),
     });
   }
   tulisState(fileState, state);

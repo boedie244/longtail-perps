@@ -9,7 +9,7 @@
 // Bila run gagal, basis-onchain.json lama TIDAK disentuh dan proses keluar
 // dengan kode non-nol.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { pilihHeader, headerOtorisasi } from "./env.mjs";
 
@@ -22,6 +22,7 @@ export const BATAS_PANGGIL_MS = 30_000;
 export const FILE_SCANNED = "scanned-pairs.json";
 export const FILE_LEDGER = "ledger-snapshots.jsonl";
 export const FILE_OUT = "basis-onchain.json";
+export const FILE_LOG_SPREAD = "spread-segar.jsonl";
 export const AMBANG_RESERVE_USD = 1_000_000;
 
 function angka(x) {
@@ -178,7 +179,62 @@ function bacaJsonl(path) {
   }
 }
 
-export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = FILE_LEDGER, fileOut = FILE_OUT, fetchFn = fetch, jam = new Date().toISOString() } = {}) {
+// ---- Log spread segar (Opsi 4) ----
+// Tiap run basis yang BERHASIL menambahkan SATU baris append-only ke
+// spread-segar.jsonl (jam_run, harga spot + jam_spot, harga perps +
+// jam_perps, spread_pct, spread_bps, selisih_waktu_menit, sumber). File
+// lama tidak pernah ditulis ulang. Bila run gagal (melempar sebelum file
+// out ditulis), log tidak berubah. Log ini bukti buat Opsi 1 nanti:
+// ambang divergensi ditentukan dari log, bukan ditebak di sini.
+
+// Ubah jam (ISO atau Unix) ke milidetik; null bila tidak bisa dibaca.
+function keMsJam(x) {
+  if (typeof x === "number") return x < 100000000000 ? x * 1000 : x;
+  const t = Date.parse(x);
+  return Number.isNaN(t) ? null : t;
+}
+
+// Selisih umur (menit) harga perps terhadap harga spot: positif berarti
+// harga perps lebih tua dari harga spot. Null bila salah satu jam tidak
+// bisa dibaca.
+export function hitungSelisihMenit(jamSpot, jamPerps) {
+  const tSpot = keMsJam(jamSpot);
+  const tPerps = keMsJam(jamPerps);
+  if (tSpot == null || tPerps == null) return null;
+  return (tSpot - tPerps) / 60000;
+}
+
+// Bangun satu baris log spread-segar.jsonl dari hasil jalankanBasis.
+// Kembalikan null bila datanya tidak lengkap (tidak ada yang dicatat).
+export function buatBarisLogSpread(hasil) {
+  if (!hasil || typeof hasil !== "object") return null;
+  const spreadPct = Number(hasil.spread_persen);
+  const spreadBps = Number(hasil.spread_bps);
+  if (!Number.isFinite(spreadPct) || !Number.isFinite(spreadBps)) return null;
+  const spot = hasil.spot || {};
+  const perps = hasil.perps || {};
+  const hargaSpot = Number(spot.harga_usd != null ? spot.harga_usd : spot.harga);
+  const hargaPerps = Number(perps.harga);
+  if (!Number.isFinite(hargaSpot) || !Number.isFinite(hargaPerps)) return null;
+  const jamSpot = spot.jam || hasil.jam || null;
+  const jamPerps = perps.jam_run || null;
+  if (!jamSpot || !jamPerps) return null;
+  const selisih = hitungSelisihMenit(jamSpot, jamPerps);
+  if (selisih == null) return null;
+  return {
+    jam_run: hasil.jam,
+    harga_spot: hargaSpot,
+    jam_spot: jamSpot,
+    harga_perps: hargaPerps,
+    jam_perps: jamPerps,
+    spread_pct: spreadPct,
+    spread_bps: spreadBps,
+    selisih_waktu_menit: Math.round(selisih * 10) / 10,
+    sumber: "basis-onchain.json (CoinGecko /onchain + ledger-snapshots.jsonl)",
+  };
+}
+
+export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = FILE_LEDGER, fileOut = FILE_OUT, fileLogSpread = null, fetchFn = fetch, jam = new Date().toISOString() } = {}) {
   let apiDasar = API_DASAR;
   let headers = {};
   try {
@@ -199,10 +255,10 @@ export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = F
   const poolLama = spot.pool_orca_lama;
   const masihTerbesar = poolLama !== null && poolLama.alamat_pool === spot.pool.alamat_pool;
   const catatanPool = masihTerbesar
-    ? "Pool Orca SOL/USDC lama masih yang terbesar (reserve_in_usd tertinggi)."
-    : "Pool Orca SOL/USDC lama bukan lagi yang terbesar; dipakai pool dengan reserve_in_usd terbesar.";
+    ? "The old Orca SOL/USDC pool is still the largest (highest reserve_in_usd)."
+    : "The old Orca SOL/USDC pool is no longer the largest; using the pool with the largest reserve_in_usd.";
   const peringatan = spot.pool.reserve_in_usd !== null && spot.pool.reserve_in_usd < AMBANG_RESERVE_USD
-    ? "reserve pool kecil (< 1.000.000 USD): harga spot kurang bisa diandalkan"
+    ? "small pool reserve (< 1.000.000 USD): spot price less reliable"
     : null;
   const hasil = {
     jam: jam,
@@ -236,6 +292,12 @@ export async function jalankanBasis({ fileScanned = FILE_SCANNED, fileLedger = F
     catatan_pool: catatanPool,
   };
   writeFileSync(fileOut, JSON.stringify(hasil, null, 2) + String.fromCharCode(10));
+  // Log spread segar (Opsi 4): satu baris append-only per run yang berhasil.
+  // Bila run gagal (melempar sebelum titik ini), log tidak berubah.
+  if (fileLogSpread) {
+    const barisLog = buatBarisLogSpread(hasil);
+    if (barisLog) appendFileSync(fileLogSpread, JSON.stringify(barisLog) + String.fromCharCode(10));
+  }
   return hasil;
 }
 
@@ -246,6 +308,7 @@ function parseArgs(argv) {
     else if (argv[i] === "--out" && argv[i + 1]) args.out = argv[++i];
     else if (argv[i] === "--file" && argv[i + 1]) args.file = argv[++i];
     else if (argv[i] === "--ledger" && argv[i + 1]) args.ledger = argv[++i];
+    else if (argv[i] === "--log" && argv[i + 1]) args.log = argv[++i];
   }
   return args;
 }
@@ -253,14 +316,14 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv);
   if (args.help) {
-    console.log("Penggunaan: node basis-onchain.mjs [--file scanned-pairs.json] [--ledger ledger-snapshots.jsonl] [--out basis-onchain.json]");
+    console.log("Penggunaan: node basis-onchain.mjs [--file scanned-pairs.json] [--ledger ledger-snapshots.jsonl] [--out basis-onchain.json] [--log spread-segar.jsonl]");
     console.log("Panel selisih harga spot SOL (DEX Solana, onchain CoinGecko) vs perps. TAMPILAN SAJA, tidak masuk skor.");
     return;
   }
   try {
-    const hasil = await jalankanBasis({ fileScanned: args.file || FILE_SCANNED, fileLedger: args.ledger || FILE_LEDGER, fileOut: args.out || FILE_OUT });
+    const hasil = await jalankanBasis({ fileScanned: args.file || FILE_SCANNED, fileLedger: args.ledger || FILE_LEDGER, fileOut: args.out || FILE_OUT, fileLogSpread: args.log || FILE_LOG_SPREAD });
     console.log("Basis onchain SOL: spot " + hasil.spot.harga_usd + " USD (" + hasil.spot.dex + ", pool " + hasil.spot.alamat_pool + ", reserve " + hasil.spot.reserve_in_usd + " USD) | perps " + hasil.perps.harga + " (" + hasil.perps.pasangan + " @ " + hasil.perps.venue + ") | spread " + hasil.spread_persen.toFixed(4) + "% (" + hasil.spread_bps.toFixed(2) + " bps)" + (hasil.peringatan_likuiditas ? " | PERINGATAN: " + hasil.peringatan_likuiditas : ""));
-    console.log("Ditulis ke " + (args.out || FILE_OUT) + " -- skor tidak terpengaruh.");
+    console.log("Ditulis ke " + (args.out || FILE_OUT) + " + log spread ke " + (args.log || FILE_LOG_SPREAD) + " -- skor tidak terpengaruh.");
   } catch (e) {
     console.error("basis-onchain gagal: " + e.message + " -- file lama tidak disentuh.");
     process.exitCode = 1;

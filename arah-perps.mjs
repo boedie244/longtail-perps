@@ -19,7 +19,7 @@ export function tentukanArah({ fundingPersenPerHari, deltaOi24jPersen, perubahan
   ) {
     return {
       arah: "LONG",
-      alasan_arah: `funding negatif (${fundingPersenPerHari}%/hari, |x| >= ${ambang}), delta OI 24j naik (${deltaOi24jPersen}%), harga 24j naik (${perubahanHarga24jPersen}%)`,
+      alasan_arah: `negative funding (${fundingPersenPerHari}%/day, |x| >= ${ambang}), 24h OI change up (${deltaOi24jPersen}%), 24h price up (${perubahanHarga24jPersen}%)`,
     };
   }
 
@@ -31,22 +31,22 @@ export function tentukanArah({ fundingPersenPerHari, deltaOi24jPersen, perubahan
   ) {
     return {
       arah: "SHORT",
-      alasan_arah: `funding positif (${fundingPersenPerHari}%/hari, |x| >= ${ambang}), delta OI 24j naik (${deltaOi24jPersen}%), harga 24j turun (${perubahanHarga24jPersen}%)`,
+      alasan_arah: `positive funding (${fundingPersenPerHari}%/day, |x| >= ${ambang}), 24h OI change up (${deltaOi24jPersen}%), 24h price down (${perubahanHarga24jPersen}%)`,
     };
   }
 
   const gagal = [];
-  if (absFunding < ambang) gagal.push(`|funding %/hari| ${absFunding} < ${ambang}`);
-  if (deltaOi24jPersen <= 0) gagal.push(`delta OI 24j ${deltaOi24jPersen}% tidak > 0`);
+  if (absFunding < ambang) gagal.push(`|funding %/day| ${absFunding} < ${ambang}`);
+  if (deltaOi24jPersen <= 0) gagal.push(`24h OI change ${deltaOi24jPersen}% not > 0`);
   if (fundingPersenPerHari < 0 && perubahanHarga24jPersen <= 0) {
-    gagal.push(`funding negatif tapi harga 24j ${perubahanHarga24jPersen}% tidak > 0`);
+    gagal.push(`negative funding but 24h price ${perubahanHarga24jPersen}% not > 0`);
   }
   if (fundingPersenPerHari > 0 && perubahanHarga24jPersen >= 0) {
-    gagal.push(`funding positif tapi harga 24j ${perubahanHarga24jPersen}% tidak < 0`);
+    gagal.push(`positive funding but 24h price ${perubahanHarga24jPersen}% not < 0`);
   }
-  if (fundingPersenPerHari === 0) gagal.push("funding 0 (tidak ada arah)");
+  if (fundingPersenPerHari === 0) gagal.push("funding 0 (no direction)");
   return {
     arah: "tidak entry",
-    alasan_arah: `tidak memenuhi aturan arah C: ${gagal.join("; ") || "kondisi tidak sepakat"}`,
+    alasan_arah: `does not meet direction rule C: ${gagal.join("; ") || "conditions disagree"}`,
   };
 }

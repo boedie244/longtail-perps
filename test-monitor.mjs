@@ -11,6 +11,12 @@ import {
   tentukanTingkat,
   pilihBarisTerbaru,
   jalankanMonitor,
+  buatKonteksSpread,
+  teksKonteksSpread,
+  hitungSelisihMenit,
+  bacaBasis,
+  AMBANG_PERPS_BASI_MENIT,
+  DEFINISI_DIVERGENSI,
 } from "./monitor-funding.mjs";
 
 const DIR_KERJA = dirname(fileURLToPath(import.meta.url));
@@ -107,7 +113,7 @@ test("monitor: +0,50 %/hari -> alert Ekstrem", async () => {
     assert.equal(alert[0].symbol, "SOLUSDT");
     assert.equal(alert[0].status, "belum dicek");
     assert.equal(alert[0].konteks_tren, null);
-    assert.ok(alert[0].sumber.includes("tren live gagal"));
+    assert.ok(alert[0].sumber.includes("live trend failed"));
     const state = bacaState(dir);
     assert.equal(state.status, "alert");
     assert.equal(state.pasangan_dicek, 1);
@@ -231,4 +237,97 @@ test("monitor: mode sintetis --file + --out lewat CLI tidak menyentuh berkas asl
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// ---- Opsi 4: konteks spread SOL di alert ----
+
+function basisSintetis({ spread = 1.078, jamSpot = "2026-12-05T03:12:34.930Z", jamPerps = "2026-12-05T00:22:08.161Z", hargaSpot = 56.125, hargaPerps = 56.73 } = {}) {
+  return {
+    jam: jamSpot,
+    spot: { harga_usd: hargaSpot, jam: jamSpot, pool: "SOL / USDC", dex: "orca", alamat_pool: "Cz fq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE", reserve_in_usd: 13279474, volume_24j_usd: 236833204 },
+    perps: { harga: hargaPerps, pasangan: "SOLUSDT", venue: "Binance (Futures)", volume_24j: 4123397503, jam_run: jamPerps },
+    spread_persen: spread,
+    spread_bps: spread * 100,
+    skor_tidak_terpengaruh: true,
+  };
+}
+
+function tulisBasis(dir, basis) {
+  writeFileSync(join(dir, "basis-onchain.json"), JSON.stringify(basis, null, 2) + "\n");
+}
+
+test("konteks spread: alert membawa spread_pct/bps, kedua harga, kedua jam, umur menit, perps basi berlabel", async () => {
+  const dir = buatDirTes();
+  const fileLedger = join(dir, "ledger-snapshots.jsonl");
+  writeFileSync(fileLedger, JSON.stringify(barisLedger({ funding: 0.2 })) + "\n");
+  tulisBasis(dir, basisSintetis());
+  await jalankanMonitor({ fileLedger, dirOut: dir, ambilTren: trenGagal, fileBasis: join(dir, "basis-onchain.json") });
+  const alert = bacaAlert(dir);
+  assert.equal(alert.length, 1);
+  const ks = alert[0].konteks_spread;
+  assert.ok(ks, "konteks_spread harus ada");
+  assert.equal(ks.spread_pct, 1.078);
+  assert.ok(Math.abs(ks.spread_bps - 107.8) < 1e-9);
+  assert.equal(ks.harga_spot, 56.125);
+  assert.equal(ks.harga_perps, 56.73);
+  assert.equal(ks.jam_spot, "2026-12-05T03:12:34.930Z");
+  assert.equal(ks.jam_perps, "2026-12-05T00:22:08.161Z");
+  assert.equal(ks.selisih_waktu_menit, 170.4);
+  assert.equal(ks.perps_basi, true);
+  assert.match(ks.definisi, /Divergence/);
+  assert.match(ks.definisi, /no threshold/);
+  assert.match(ks.teks, /Warning/);
+  assert.match(ks.teks, /above/);
+  assert.match(ks.teks, /could slip/);
+  assert.match(ks.teks, /2026-12-05 03:12:34 UTC/);
+  assert.match(ks.teks, /2026-12-05 00:22:08 UTC/);
+  assert.match(ks.teks, /170 minutes/);
+  assert.match(ks.teks, /may have moved/);
+});
+
+test("konteks spread: perps segar (selisih 10 menit) -> perps_basi false, teks tanpa label basi", async () => {
+  const dir = buatDirTes();
+  const fileLedger = join(dir, "ledger-snapshots.jsonl");
+  writeFileSync(fileLedger, JSON.stringify(barisLedger({ funding: 0.2 })) + "\n");
+  tulisBasis(dir, basisSintetis({ spread: -0.5, jamPerps: "2026-12-05T03:02:34.930Z", hargaPerps: 55.9 }));
+  await jalankanMonitor({ fileLedger, dirOut: dir, ambilTren: trenGagal, fileBasis: join(dir, "basis-onchain.json") });
+  const alert = bacaAlert(dir);
+  assert.equal(alert.length, 1);
+  const ks = alert[0].konteks_spread;
+  assert.ok(ks);
+  assert.equal(ks.selisih_waktu_menit, 10);
+  assert.equal(ks.perps_basi, false);
+  assert.match(ks.teks, /below/);
+  assert.match(ks.teks, /Warning/);
+  assert.doesNotMatch(ks.teks, /may have moved/);
+});
+
+test("konteks spread: tanpa file basis -> alert tetap jalan, konteks_spread null", async () => {
+  const dir = buatDirTes();
+  const fileLedger = join(dir, "ledger-snapshots.jsonl");
+  writeFileSync(fileLedger, JSON.stringify(barisLedger({ funding: 0.2 })) + "\n");
+  await jalankanMonitor({ fileLedger, dirOut: dir, ambilTren: trenGagal, fileBasis: join(dir, "basis-tidak-ada.json") });
+  const alert = bacaAlert(dir);
+  assert.equal(alert.length, 1);
+  assert.equal(alert[0].konteks_spread, null);
+});
+
+test("buatKonteksSpread: data tidak lengkap -> null; bacaBasis: file hilang/rusak -> null", () => {
+  assert.equal(buatKonteksSpread(null), null);
+  assert.equal(buatKonteksSpread({}), null);
+  assert.equal(buatKonteksSpread({ spread_persen: 1 }), null);
+  const dir = buatDirTes();
+  assert.equal(bacaBasis(join(dir, "tidak-ada.json")), null);
+  const fileRusak = join(dir, "basis-rusak.json");
+  writeFileSync(fileRusak, "{ bukan json");
+  assert.equal(bacaBasis(fileRusak), null);
+  assert.equal(AMBANG_PERPS_BASI_MENIT, 60);
+  assert.match(DEFINISI_DIVERGENSI, /Divergence/);
+});
+
+test("hitungSelisihMenit: 170 menit; jam tidak bisa dibaca -> null; teksKonteksSpread: null -> null", () => {
+  assert.ok(Math.abs(hitungSelisihMenit("2026-12-05T03:12:34.930Z", "2026-12-05T00:22:08.161Z") - 170.44615) < 1e-6);
+  assert.equal(hitungSelisihMenit("bukan jam", "2026-12-05T00:22:08.161Z"), null);
+  assert.equal(hitungSelisihMenit("2026-12-05T03:12:34.930Z", null), null);
+  assert.equal(teksKonteksSpread(null), null);
 });

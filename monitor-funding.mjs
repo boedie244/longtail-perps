@@ -21,6 +21,7 @@ const API_DASAR = "https://api.coingecko.com/api/v3";
 export const FILE_LEDGER = "ledger-snapshots.jsonl";
 export const FILE_ALERT = "alert-log.json";
 export const FILE_STATE = "monitor-state.json";
+export const FILE_BASIS = "basis-onchain.json";
 
 // Tingkat alert dari |funding %/hari|. null = di bawah ambang, tidak ada alert.
 export function tentukanTingkat(fundingPersenPerHari) {
@@ -88,6 +89,132 @@ export function bacaJsonl(pathFile) {
 }
 
 // Baca kunci dedup dari alert-log yang sudah ada (bila ada).
+// ---- Konteks spread SOL (Opsi 4) ----
+// Spread SOL dari basis-onchain.json dipakai HANYA sebagai konteks di dalam
+// alert funding: tampil saja, tidak masuk skor, tidak ada ambang baru, dan
+// tidak ada jenis alert baru. Divergensi = selisih harga perps vs harga
+// spot SOL di DEX (dalam persen). Ambang divergensi TIDAK ditebak di sini;
+// ambang nanti ditentukan dari log spread-segar.jsonl (lihat basis-onchain.mjs).
+
+// Label "perps basi": harga perps lebih tua dari harga spot lebih dari
+// ambang ini (menit). Ini hanya label tampilan supaya spread basi tidak
+// menyesatkan; bukan ambang alert dan bukan ambang divergensi.
+export const AMBANG_PERPS_BASI_MENIT = 60;
+
+// Definisi divergensi, ditulis eksplisit di tiap konteks spread.
+export const DEFINISI_DIVERGENSI = "Divergence is the perps vs SOL spot price gap on the DEX, in percent (positive means the perps price is above the spot price). There is no threshold here; the threshold will come from the spread-segar.jsonl log.";
+
+// Format angka dengan koma desimal (id-ID), tanpa pemisah ribuan.
+function fmtAngka(n, digit) {
+  const x = Number(n);
+  if (!Number.isFinite(x)) return "-";
+  const d = digit == null ? 2 : digit;
+  return x.toFixed(d).replace(".", ",");
+}
+
+// Format jam (ISO atau Unix-detik/milidetik) ke "YYYY-MM-DD HH:MM:SS UTC".
+export function formatJamUTC(x) {
+  let t = null;
+  if (typeof x === "number") {
+    t = x < 100000000000 ? x * 1000 : x;
+  } else if (typeof x === "string" && x) {
+    const d0 = new Date(x);
+    if (!Number.isNaN(d0.getTime())) t = d0.getTime();
+  }
+  if (t == null) return "-";
+  const d = new Date(t);
+  const p = (n) => String(n).padStart(2, "0");
+  return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds()) + " UTC";
+}
+
+// Ubah jam (ISO atau Unix) ke milidetik; null bila tidak bisa dibaca.
+function keMsJam(x) {
+  if (typeof x === "number") return x < 100000000000 ? x * 1000 : x;
+  const t = Date.parse(x);
+  return Number.isNaN(t) ? null : t;
+}
+
+// Selisih umur (menit) harga perps terhadap harga spot: positif berarti
+// harga perps lebih tua dari harga spot. Null bila salah satu jam tidak
+// bisa dibaca.
+export function hitungSelisihMenit(jamSpot, jamPerps) {
+  const tSpot = keMsJam(jamSpot);
+  const tPerps = keMsJam(jamPerps);
+  if (tSpot == null || tPerps == null) return null;
+  return (tSpot - tPerps) / 60000;
+}
+
+// Baca basis-onchain.json; kembalikan objeknya atau null bila file hilang,
+// rusak, atau bukan objek. Tidak pernah melempar.
+export function bacaBasis(pathFile) {
+  try {
+    if (!existsSync(pathFile)) return null;
+    const b = JSON.parse(readFileSync(pathFile, "utf8"));
+    if (!b || typeof b !== "object") return null;
+    return b;
+  } catch {
+    return null;
+  }
+}
+
+// Bangun konteks spread SOL dari isi basis-onchain.json. Kembalikan null
+// bila file tidak ada atau datanya tidak lengkap (alert tetap jalan tanpa
+// konteks spread; jangan isi angka palsu).
+export function buatKonteksSpread(basis) {
+  if (!basis || typeof basis !== "object") return null;
+  const spreadPct = Number(basis.spread_persen);
+  if (!Number.isFinite(spreadPct)) return null;
+  let spreadBps = Number(basis.spread_bps);
+  if (!Number.isFinite(spreadBps)) spreadBps = spreadPct * 100;
+  const spot = basis.spot || {};
+  const perps = basis.perps || {};
+  const hargaSpot = Number(spot.harga_usd != null ? spot.harga_usd : spot.harga);
+  const hargaPerps = Number(perps.harga);
+  if (!Number.isFinite(hargaSpot) || !Number.isFinite(hargaPerps)) return null;
+  const jamSpot = spot.jam || basis.jam || null;
+  const jamPerps = perps.jam_run || null;
+  if (!jamSpot || !jamPerps) return null;
+  const selisih = hitungSelisihMenit(jamSpot, jamPerps);
+  if (selisih == null) return null;
+  const konteks = {
+    spread_pct: spreadPct,
+    spread_bps: spreadBps,
+    harga_spot: hargaSpot,
+    jam_spot: jamSpot,
+    harga_perps: hargaPerps,
+    jam_perps: jamPerps,
+    selisih_waktu_menit: Math.round(selisih * 10) / 10,
+    perps_basi: selisih > AMBANG_PERPS_BASI_MENIT,
+    definisi: DEFINISI_DIVERGENSI,
+    teks: null,
+  };
+  konteks.teks = teksKonteksSpread(konteks);
+  return konteks;
+}
+
+// Teks peringatan slippage dalam bahasa sehari-hari, dengan kedua jam dan
+// umur selisihnya. Bila harga perps basi, diberi label jelas bahwa harga
+// perps sudah lama dan bisa sudah bergerak.
+export function teksKonteksSpread(k) {
+  if (!k) return null;
+  const arahKata = k.spread_pct >= 0 ? "above" : "below";
+  const abs = fmtAngka(Math.abs(k.spread_pct), 2);
+  const hargaPerps = fmtAngka(k.harga_perps, 2);
+  const hargaSpot = fmtAngka(k.harga_spot, 2);
+  const jamSpot = formatJamUTC(k.jam_spot);
+  const jamPerps = formatJamUTC(k.jam_perps);
+  const umur = Math.round(k.selisih_waktu_menit);
+  const umurKata = k.selisih_waktu_menit >= 0
+    ? "gap of " + umur + " minutes (perps price older)"
+    : "gap of " + Math.abs(umur) + " minutes (perps price newer)";
+  let teks = "Warning: the SOL perps price is " + abs + "% " + arahKata + " the SOL spot price on the DEX (perps " + hargaPerps + " USD, spot " + hargaSpot + " USD). If you enter now, the execution price could slip by about " + abs + "% from the price you see. "
+    + "Spot price at " + jamSpot + "; perps price at " + jamPerps + " (" + umurKata + ").";
+  if (k.perps_basi) {
+    teks += " This perps price is from " + jamPerps + " and may have moved already. This gap may no longer apply.";
+  }
+  return teks;
+}
+
 export function bacaKunciAlert(pathFile) {
   const kunci = new Set();
   for (const a of bacaJsonl(pathFile)) {
@@ -146,6 +273,7 @@ export function buatPengambilTren({ fetchFn = fetch, apiDasar = API_DASAR, heade
 // - tulisState: bila false, monitor-state.json tidak ditulis (untuk tes).
 export async function jalankanMonitor({
   fileLedger = FILE_LEDGER,
+  fileBasis = FILE_BASIS,
   dirOut = ".",
   fetchFn = fetch,
   jamRun = new Date().toISOString(),
@@ -190,6 +318,9 @@ export async function jalankanMonitor({
   }
 
   const kunciSudah = bacaKunciAlert(fileAlert);
+  // Konteks spread SOL (Opsi 4): dibaca sekali per run dari
+  // basis-onchain.json terbaru; null bila file tidak ada / tidak lengkap.
+  const konteksSpread = buatKonteksSpread(bacaBasis(fileBasis));
   const alertBaru = [];
   for (const item of kandidat) {
     const baris = item.baris;
@@ -221,7 +352,7 @@ export async function jalankanMonitor({
         funding_persen_per_hari_sebelumnya: item.sebelumnya ? Number(item.sebelumnya.funding_persen_per_hari) : null,
       };
     } else if (trenError) {
-      sumber = FILE_LEDGER + " (tren live gagal: " + trenError + ")";
+      sumber = FILE_LEDGER + " (live trend failed: " + trenError + ")";
     }
     const alert = {
       jam: jamRun,
@@ -235,6 +366,7 @@ export async function jalankanMonitor({
       arah,
       alasan_arah: alasanArah,
       konteks_tren: konteksTren,
+      konteks_spread: konteksSpread,
       sumber,
       status: "belum dicek",
     };
@@ -278,6 +410,7 @@ export async function jalankanMonitor({
 async function main() {
   const args = process.argv.slice(2);
   let fileLedger = FILE_LEDGER;
+  let fileBasis = FILE_BASIS;
   let dirOut = ".";
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--file" && args[i + 1]) {
@@ -286,12 +419,15 @@ async function main() {
     } else if (args[i] === "--out" && args[i + 1]) {
       dirOut = args[i + 1];
       i++;
+    } else if (args[i] === "--basis" && args[i + 1]) {
+      fileBasis = args[i + 1];
+      i++;
     } else if (args[i] === "--help" || args[i] === "-h") {
-      console.log("Pakai: node monitor-funding.mjs [--file <ledger.jsonl>] [--out <direktori>]");
+      console.log("Pakai: node monitor-funding.mjs [--file <ledger.jsonl>] [--out <direktori>] [--basis <basis-onchain.json>]");
       return;
     }
   }
-  const hasil = await jalankanMonitor({ fileLedger, dirOut });
+  const hasil = await jalankanMonitor({ fileLedger, dirOut, fileBasis });
   console.log("Selesai: " + hasil.pasangan_dicek + " pasangan dicek; funding maks " + hasil.funding_maks + "; " + hasil.alert_baru + " alert baru.");
 }
 

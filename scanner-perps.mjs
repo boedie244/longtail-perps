@@ -154,11 +154,11 @@ export function normalisasiPasangan(entri, konteks) {
   const keputusan = tentukanKeputusan({ lolos, gateLolos: gate.lolos });
   const catatan = [];
   if (deltaOi24jPersen === null || deltaOi24jPersen === undefined) {
-    catatan.push("delta OI 24j tidak tersedia (sub-skor delta OI = 0)");
+    catatan.push("24h OI change not available (OI change sub-score = 0)");
   }
-  if (basisPersen === null) catatan.push("basis tidak tersedia (sub-skor basis = 0)");
-  if (basisMencurigakan) catatan.push("field basis mentah mencurigakan (selisih " + selisihBasisPersen.toFixed(2) + " poin persen dari hitungan price/index)");
-  if (!lolosSkor) catatan.push("tidak memenuhi ambang skor/funding");
+  if (basisPersen === null) catatan.push("basis not available (basis sub-score = 0)");
+  if (basisMencurigakan) catatan.push("raw basis field suspicious (differs by " + selisihBasisPersen.toFixed(2) + " percentage points from price/index calculation)");
+  if (!lolosSkor) catatan.push("does not meet score/funding threshold");
   if (!gate.lolos) catatan.push(`hard gate: ${gate.alasan}`);
   return {
     pasangan,

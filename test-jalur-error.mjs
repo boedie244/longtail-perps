@@ -233,7 +233,7 @@ test("monitor: tren live gagal -> alert tetap keluar, konteks_tren null, arah da
   assert.equal(a.status, "belum dicek");
   assert.match(a.alasan_arah, /tren live tidak tersedia/);
   assert.ok(a.sumber.includes("ledger-snapshots.jsonl"), a.sumber);
-  assert.match(a.sumber, /tren live gagal/);
+  assert.match(a.sumber, /live trend failed/);
   const state = JSON.parse(readFileSync(join(dir, "monitor-state.json"), "utf8"));
   assert.equal(state.status, "alert");
   assert.equal(state.pasangan_dicek, 1);
