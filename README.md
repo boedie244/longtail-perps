@@ -1,88 +1,134 @@
-# longtail-perps
+# Long Tail Perps Monitor
 
-Scanner dan monitor paper perps (unified): cari token perps yang menarik → monitor funding → paper perps. Tanpa uang sungguhan.
+A funding and basis monitor for long-tail perpetual pairs. Every hour it scores
+pairs across venues, filters them through a locked gate, applies a direction
+rule, and records every decision. Paper trading only — no real money, and no
+orders are sent to any exchange.
 
-## Setup
+Built for the CoinGecko API × Superteam **Long Tail** hackathon, Trading track.
+The starting point was the track's Idea #3, a funding and basis monitor. This
+project extends it with a per-pair score, a locked gate, a direction rule, an
+hourly decision log, paper trading, and a pre-registered accuracy test.
+Divergence is shown as context inside funding alerts; it is not yet an alert
+trigger of its own.
 
-1. Salin `.env.example` menjadi `.env`, lalu isi `COINGECKO_API_KEY` dengan kunci CoinGecko Anda sendiri.
-2. Jalankan `npm run check` untuk memverifikasi file JavaScript.
+Data by CoinGecko API.
 
-Kunci API CoinGecko dibaca dari `.env` hanya oleh `env.mjs` (tidak pernah dicetak). Kunci ini kunci Pro — host yang dipakai `pro-api.coingecko.com` dengan header `x-cg-pro-api-key` (dicek 2026-12-05). Semua modul yang memanggil CoinGecko — scanner, ledger, dan monitor/paper/basis yang dibangun nanti — WAJIB memakai `env.mjs`.
+## Screenshots
 
-> `.env` tidak pernah di-commit (lihat `.gitignore`). Jangan pernah menempel kunci API di file lain, di chat, atau di commit.
+![Overview](docs/screenshot-1.png)
+
+![Scored pairs](docs/screenshot-2.png)
+
+![Funding alerts and paper trading](docs/screenshot-3.png)
+
+![Decision log](docs/screenshot-4.png)
+
+Demo video: [docs/demo.mp4](docs/demo.mp4) (85.7 seconds, English narration).
+
+## How it works
+
+- Coverage: 11 underlyings (SOL, ZEC, HYPE, XRP, AVAX, BNB, NEAR, DOGE, LINK,
+  SUI, BCH) across 4 venues (Binance, Bybit, OKX, Hyperliquid), 88 pairs.
+- Score 0–100 is the average of three sub-scores:
+  - Funding: `min(100, |funding %/day| / 0.45 × 100)`
+  - Basis: `min(100, |basis %| / 0.5 × 100)`, where
+    `basis_pct = (price − index) / index × 100` from the same ticker. The raw
+    CoinGecko basis field is kept as `basis_mentah` and flagged
+    `basis_mencurigakan` when it deviates by more than 1 percentage point from
+    the computed value, because the raw field proved unreliable.
+  - Open-interest change: `min(100, |ΔOI 24h %| / 25 × 100)`
+- Locked gate: a pair passes only if score ≥ 40 **and** |funding| ≥ 0.05%/day.
+- Direction rule C: LONG only if funding is negative with |funding| ≥
+  0.05%/day, ΔOI 24h > 0, and price 24h > 0. SHORT only if funding is
+  positive with |funding| ≥ 0.05%/day, ΔOI 24h > 0, and price 24h < 0.
+  Otherwise the decision is "no entry".
+- Funding alerts: Waspada at ±0.15%/day, Ekstrem at ±0.45%/day.
+- Paper trading: 10,000 USDC virtual balance, leverage max 3x (default 2x),
+  simple liquidation model, funding charged on full notional. A paper
+  auto-trading module exists (50 USDC margin, 2x, max 3 positions, 24-hour
+  auto-close) but was kept off during the accuracy test.
+- Polling: one hourly cycle, scanner → ledger → monitor → basis.
+
+## Accuracy test
+
+The test plan, gate, direction rule, and adverse-move (MAE) threshold were
+locked before the test ran. A signal counted as correct only if the price
+8 hours later had moved in the position direction **and** the adverse move
+during those 8 hours never breached 5%. Fewer than 5 pooled signals would
+have meant an inconclusive verdict.
+
+Result (8 Dec 2026): pooled signals reached **5 of 5 — 3 correct, 0 wrong,
+2 undecidable**.
+
+- The fifth signal, BCHUSDC on Binance, LONG (7 Dec 16:02 WIB run, score
+  40.52, funding −0.0757%/day), was correct: entry 184.78, 8-hour low 183.77
+  (adverse move −0.55%), price at t+8h 184.87 (+0.049%).
+- Two earlier signals could not be decided because their t+8h rows are
+  missing from the ledger, so only 3 of 5 signals could be fully evaluated.
+- Final ledger: 3,076 hourly snapshot rows.
+
+Limits, stated plainly: the sample is small, snapshots are hourly so moves
+inside the hour are not captured, some pair-hours are missing from the
+ledger, and there is no exit rule yet. The exit rule is the next step,
+designed from the adverse-move data and then tested on new data. This system
+does not promise profit.
 
 ## How CoinGecko API is used
 
-CoinGecko API adalah sumber data utama produk ini: harga, funding rate, basis, dan open interest (OI) perps dari berbagai venue, termasuk Derivatives API CoinGecko untuk data perps.
+CoinGecko API is the core data source. Derivatives data provides per-venue
+perpetual prices, index prices, funding rates, and open interest
+(`open_interest_change_percentage_24h`) for scoring, the gate, alerts, and
+paper trading. The onchain endpoint provides the SOL spot price from the
+Orca SOL/USDC pool for the basis panel. CoinGecko has no funding-rate
+history, so history is built from this project's own hourly ledger.
 
 Data by CoinGecko API.
 
 ## How Solana is used
 
-Produk membaca spot SOL on-chain dari pool Orca SOL/USDC lewat endpoint onchain CoinGecko, hanya untuk panel selisih harga (membandingkan harga spot on-chain dengan harga perps). Data ini TIDAK masuk ke skor, TIDAK memakai RPC Solana, TIDAK ada wallet, dan TIDAK ada signing.
+The product reads Solana onchain data: the SOL spot price from the Orca
+SOL/USDC pool (`Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE`) through the
+CoinGecko onchain endpoint. It is shown as spread context inside funding
+alerts and in the basis panel, comparing perps price with onchain spot. It
+does not enter the score. There is no Solana RPC, no wallet connection, and
+no signing — this leg is intentionally thin and stated as such.
 
-## Pembeda
+## Setup
 
-Produk perps unified: scanner mencari token perps yang menarik → monitor funding → paper perps (simulasi dengan saldo virtual, tanpa uang sungguhan).
+Requirements: Node.js ≥ 18, Python 3 (only for the static page server), and
+your own CoinGecko API key.
 
-Produk ini masih tahap paper trading (uji coba): semua posisi memakai uang virtual 10.000 USDC, belum ada uang beneran, dan tidak ada order yang dikirim ke exchange mana pun. Trading dengan uang beneran butuh API key dari exchange, yang produk ini tidak punya.
+1. Copy `.env.example` to `.env` and fill in `COINGECKO_API_KEY` with your
+   own key. The key is read from `.env` only by `env.mjs` and is never
+   printed. Pro keys use host `pro-api.coingecko.com` with header
+   `x-cg-pro-api-key`.
+2. Verify the code: `npm run check` and `npm test` (100 tests).
+3. Run one hourly cycle in order:
 
-### Auto-trading paper
+   ```bash
+   node scanner-perps.mjs
+   node ledger-snapshot.mjs
+   node monitor-funding.mjs
+   node basis-onchain.mjs
+   ```
 
-Auto-trading membuka posisi paper secara otomatis dari hasil scanner terbaru: pasangan harus lolos gate (skor total >= 40 DAN |funding %/hari| >= 0,05) dan aturan arah C memberi LONG atau SHORT. Margin 50 USDC per posisi, leverage 2x, maks 3 posisi terbuka barengan, dan posisi ditutup otomatis setelah 24 jam. Semua tetap uang virtual; tidak ada order ke exchange.
+4. Serve the page from the `public/` folder only, so `.env` is never served:
 
-Catatan jujur: aturan arah C belum pernah menyala di data live sejauh ini (semua pasangan lolos masih "tidak entry"), jadi belum ada posisi otomatis yang terbuka. Fitur ini jalan saat sinyal arah muncul.
-
-## Desain final
-
-- Skor 0–100 = rata-rata 3 sub-skor:
-  - Funding: |funding %/hari| / 0,45
-  - Basis: |basis %| / 0,5
-  - Basis dihitung dari price dan index ticker yang sama: basis_pct = (price - index) / index * 100. Field `basis` mentah CoinGecko TIDAK dipakai untuk skor - field itu terbukti tidak sama dengan index - price (contoh: DOGE-USD Hyperliquid basis_pct -1207% pada run 2026-12-05). Field mentah disimpan sebagai `basis_mentah` dan diberi flag `basis_mencurigakan` bila menyimpang > 1 poin persen dari hitungan price/index.
-  - ΔOI: |ΔOI 24j %| / 25
-- Lolos bila skor >= 40 DAN |funding %/hari| >= 0,05.
-- Ambang alert: Waspada ±0,15%/hari; Ekstrem ±0,45%/hari.
-- Leverage: maks 3x, default 2x.
-- Saldo virtual: 10.000 USDC.
-- Underlying (11): SOL, ZEC, HYPE, XRP, AVAX, BNB, NEAR, DOGE, LINK, SUI, BCH.
-- Polling: 1 jam.
-
-## Yang tidak dibuat
-
-- Tanpa RSI/MACD.
-- Tanpa saran beli/jual.
-- Tanpa klaim profit.
-- Tanpa backtest karangan.
-- Tanpa perps token baru.
-
-## Apa arti "long tail" di produk ini
-
-Perps hanya ada di aset yang mapan, jadi "long tail" di sini bukan token kecil yang belum punya perps. "Long tail" di sini = luasnya pasangan venue-aset yang dipantau, ditambah kejadian ekstrem funding/basis yang langka (ekor panjang dari distribusi kejadian).
-
-## Langkah 6 — Halaman (index.html)
-
-Halaman statis `index.html` (tanpa framework) menampilkan satu alur scan -> monitor -> execute (paper), plus panel basis onchain SOL dan decision log. Semua angka dibaca dari file hasil run di folder yang sama (fetch relatif); tidak ada backend dan tidak ada uang asli.
-
-Cara menjalankan:
-
-1. Dari folder repo, jalankan server statis di port 8000 dengan root folder `public/` (folder ini hanya berisi `index.html` + symlink ke file data, supaya `.env` tidak ikut tersaji):
+   ```bash
    python3 -m http.server 8000 --directory public
-2. Buka http://localhost:8000/ (atau alamat forwarded Codespace).
-3. Di Codespace, port 8000 diteruskan otomatis; atur visibilitasnya ke Public lewat panel Ports (atau tombol "Tetapkan sebagai publik" pada notifikasi) supaya halaman bisa dibuka lewat URL publik.
+   ```
 
-File yang dibaca halaman: scanned-pairs.json, ledger-snapshots.jsonl, decisions.jsonl, alert-log.json, monitor-state.json, basis-onchain.json, paper-positions.json, paper-trades.jsonl.
+   Then open http://localhost:8000/.
 
-Penanganan gagal muat: tiap file dimuat terpisah - satu gagal tidak memblokir panel lain; kegagalan dikumpulkan dan ditampilkan di #status-muat ("Gagal memuat: ..."); panel yang datanya gagal menampilkan pesannya sendiri (decision log membedakan file kosong vs gagal muat; gagal muat alert-log.json tampil sebagai kotak merah, bukan kosong diam-diam).
+> `.env` is never committed (see `.gitignore`). Never paste an API key into
+> any other file, chat, or commit. A leaked key disqualifies the entry.
 
-Catatan keamanan: server hanya menyajikan folder `public/`; file `.env` (kunci API) TIDAK ada di folder itu dan tidak bisa diakses lewat server (HTTP 404).
+## What this is not
 
-## Opsi 4 — Spread sebagai konteks alert (bukan skor, bukan alert baru)
-
-Spread SOL (selisih harga perps vs harga spot SOL di DEX) dipakai HANYA sebagai konteks di dalam alert funding, bukan sebagai skor dan bukan sebagai jenis alert baru.
-
-- Divergensi = selisih harga perps vs harga spot SOL di DEX, dalam persen (positif berarti harga perps di atas harga spot). TIDAK ADA ambang divergensi di sini — ambang TIDAK ditebak dari diskusi; ambang nanti ditentukan dari log spread-segar.jsonl.
-- monitor-funding.mjs: tiap alert di alert-log.json membawa `konteks_spread` dari basis-onchain.json terbaru: spread_pct, spread_bps, harga spot + jam spot, harga perps + jam perps, selisih_waktu_menit (umur harga perps terhadap harga spot), perps_basi (true bila harga perps lebih tua dari harga spot lebih dari 60 menit — label tampilan saja, bukan ambang), definisi, dan teks peringatan slippage dalam bahasa sehari-hari ("Perhatian: harga perps SOL X% di atas/di bawah harga spot SOL di DEX... kalau masuk sekarang, harga eksekusi bisa meleset sekitar segitu"). Bila file basis tidak ada / spread tidak tersedia, alert tetap jalan TANPA konteks spread (konteks_spread null; tidak ada angka palsu).
-- Panel Peringatan di index.html menampilkan konteks spread yang sama (teks peringatan, spread %, kedua jam, umur menit, dan definisi). Bila konteks tidak tersedia, panel menampilkan "Konteks spread SOL tidak tersedia untuk alert ini."
-- basis-onchain.mjs: tiap run yang BERHASIL menambahkan SATU baris append-only ke spread-segar.jsonl: jam_run, harga_spot, jam_spot, harga_perps, jam_perps, spread_pct, spread_bps, selisih_waktu_menit, sumber. File lama tidak pernah ditulis ulang. Bila run basis gagal, file log tidak berubah.
-- Catatan jujur: spread HANYA untuk SOL (satu-satunya underlying yang punya kaki onchain). 10 underlying lain tidak punya konteks spread di alertnya.
-- Siklus per jam tetap scanner → ledger → monitor → basis (monitor membaca basis-onchain.json terbaru yang tersedia).
+- No RSI/MACD, no buy/sell advice, no profit claims, no invented backtest.
+- No newly launched tokens: perpetuals exist on established assets, so
+  "long tail" here means the breadth of venue-asset pairs monitored plus the
+  rare extreme funding/basis events in the tail of the distribution.
+- No real-money trading. That would need exchange API keys, which this
+  product does not have.
