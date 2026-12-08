@@ -1,0 +1,34 @@
+{
+  "jam": "2026-12-07T17:08:31.385Z",
+  "token": "SOL",
+  "coin_id": "solana",
+  "spot": {
+    "harga_usd": 60.1350705808,
+    "pool": "SOL / USDC",
+    "alamat_pool": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+    "dex": "orca",
+    "stablecoin": "USDC",
+    "reserve_in_usd": 14301689.4726,
+    "volume_24j_usd": 87567116.0695374,
+    "sumber": "CoinGecko /onchain/networks/solana/tokens/{SOL_MINT}/pools"
+  },
+  "perps": {
+    "pasangan": "SOLUSDT",
+    "venue": "Binance (Futures)",
+    "harga": 59.75,
+    "volume_24j": 2015647051.3098986,
+    "jam_run": null,
+    "jam_harga": 1796662863,
+    "umur_perps_menit": 7.5,
+    "perps_basi": false,
+    "sumber_harga": "CoinGecko /derivatives live"
+  },
+  "spread_persen": -0.6403427768203919,
+  "spread_bps": -64.03427768203919,
+  "skor_tidak_terpengaruh": true,
+  "peringatan_likuiditas": null,
+  "pool_orca_lama_masih_terbesar": true,
+  "pool_orca_lama_ditemukan": true,
+  "pool_orca_lama_reserve_in_usd": 14301689.4726,
+  "catatan_pool": "The old Orca SOL/USDC pool is still the largest (highest reserve_in_usd)."
+}
