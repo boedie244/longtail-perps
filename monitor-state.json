@@ -2,8 +2,8 @@
   "status": "alert",
   "pasangan_dicek": 87,
   "pasangan_alert": 1,
-  "funding_maks": -0.158619,
-  "funding_maks_pasangan": "BCH BCHUSD_PERP @ Binance (Futures)",
-  "alert_baru": 0,
-  "jam_run_terakhir": "2026-12-06T03:08:11.548Z"
+  "funding_maks": -0.202272,
+  "funding_maks_pasangan": "SUI SUIUSD @ Bybit (Futures)",
+  "alert_baru": 1,
+  "jam_run_terakhir": "2026-12-07T17:07:18.672Z"
 }
